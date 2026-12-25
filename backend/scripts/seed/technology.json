@@ -1,0 +1,252 @@
+{
+    "hero": {
+        "tag": "SMART TECHNOLOGY",
+        "title": "Intelligent Technology Built for Modern Smart Homes",
+        "description": "SigmaCore India combines WiFi, Bluetooth BLE 5.0, Cloud Connectivity, Voice Assistant Integration, Mobile App Control, and Advanced Security to deliver a seamless smart home experience.",
+        "primaryButton": "Explore Products",
+        "primaryButtonLink": "/products",
+        "secondaryButton": "Contact Us",
+        "secondaryButtonLink": "/contact",
+        "cardTitle": "Smart Automation",
+        "cardDescription": "Intelligent automation powered by SigmaCore India's advanced IoT platform.",
+        "quickFeatures": [
+            "WiFi 2.4 GHz",
+            "Bluetooth BLE 5.0",
+            "Mobile App Control"
+        ]
+    },
+
+    "connectivity": {
+        "tag": "CONNECTIVITY",
+        "title": "Powerful Connectivity Built for Modern Homes",
+        "description": "SigmaCore India combines multiple communication technologies to provide fast, reliable and secure smart home automation.",
+        "features": [
+            {
+                "icon": "wifi",
+                "title": "WiFi 2.4 GHz",
+                "description": "Connect your SigmaCore smart switch directly to your home WiFi network for fast, stable and reliable operation."
+            },
+            {
+                "icon": "bluetooth",
+                "title": "Bluetooth BLE 5.0",
+                "description": "Instant pairing and local control with low power consumption and fast response, even without internet."
+            },
+            {
+                "icon": "cloud",
+                "title": "Cloud Connectivity",
+                "description": "Control your devices from anywhere in the world through our secure cloud platform."
+            },
+            {
+                "icon": "shield",
+                "title": "Secure Communication",
+                "description": "Encrypted communication protects every command between your mobile app and smart switch."
+            },
+            {
+                "icon": "zap",
+                "title": "Real-Time Response",
+                "description": "Experience near-instant switching with optimized communication between all connected devices."
+            },
+            {
+                "icon": "globe",
+                "title": "Remote Access",
+                "description": "Monitor and control your entire smart home whether you're at work, traveling, or relaxing at home."
+            }
+        ]
+    },
+
+    "mobileApp": {
+        "tag": "MOBILE APPLICATION",
+        "title": "Complete Smart Home Control in Your Pocket",
+        "description": "The SigmaCore India mobile application gives you full control over your smart home anytime and anywhere with a fast, secure and intuitive experience.",
+        "features": [
+            {
+                "icon": "smartphone",
+                "title": "Smart Device Control",
+                "description": "Control every switch, fan, light and appliance from a single mobile application."
+            },
+            {
+                "icon": "bell",
+                "title": "Real-Time Notifications",
+                "description": "Receive instant notifications for important device events and automation activities."
+            },
+            {
+                "icon": "clock",
+                "title": "Scheduling & Timer",
+                "description": "Create daily schedules and timers to automate your home without manual operation."
+            },
+            {
+                "icon": "users",
+                "title": "Family Sharing",
+                "description": "Share device access securely with family members while maintaining complete control."
+            },
+            {
+                "icon": "shield",
+                "title": "Secure Login",
+                "description": "Advanced authentication protects your smart home with secure account management."
+            },
+            {
+                "icon": "refresh",
+                "title": "OTA Updates",
+                "description": "Receive firmware updates directly through the app to unlock new features and improvements."
+            }
+        ]
+    },
+
+    "voiceAssistant": {
+        "tag": "VOICE ASSISTANT",
+        "title": "Hands-Free Smart Home Control",
+        "description": "SigmaCore India smart switches integrate with leading voice assistants, allowing you to control your home naturally using simple voice commands.",
+        "features": [
+            {
+                "icon": "mic",
+                "title": "Google Assistant",
+                "description": "Control lights, fans, and appliances using natural voice commands through Google Assistant."
+            },
+            {
+                "icon": "volume",
+                "title": "Amazon Alexa",
+                "description": "Enjoy hands-free smart home control with Amazon Alexa and compatible Echo devices."
+            },
+            {
+                "icon": "bot",
+                "title": "Natural Voice Commands",
+                "description": "Turn devices ON or OFF, activate scenes, and manage your home using simple everyday language."
+            },
+            {
+                "icon": "lightbulb",
+                "title": "Scene Activation",
+                "description": "Launch multiple smart actions with a single voice command for convenience and comfort."
+            },
+            {
+                "icon": "switch",
+                "title": "Multi-Device Control",
+                "description": "Operate multiple SigmaCore smart switches simultaneously without opening the mobile app."
+            },
+            {
+                "icon": "smartphone",
+                "title": "App & Voice Integration",
+                "description": "Seamlessly switch between mobile app control and voice commands without additional configuration."
+            }
+        ]
+    },
+
+    "security": {
+        "tag": "SECURITY",
+        "title": "Security Built Into Every Layer",
+        "description": "SigmaCore India uses secure communication, authentication and cloud infrastructure to protect your smart home.",
+        "features": [
+            {
+                "icon": "shield",
+                "title": "Secure Communication",
+                "description": "Protected communication between devices, applications and cloud services."
+            },
+            {
+                "icon": "lock",
+                "title": "Encrypted Data",
+                "description": "Sensitive information is protected through secure encryption methods."
+            },
+            {
+                "icon": "fingerprint",
+                "title": "Secure Authentication",
+                "description": "Account access is protected through secure authentication mechanisms."
+            },
+            {
+                "icon": "cloud",
+                "title": "Cloud Security",
+                "description": "Reliable cloud infrastructure helps protect remote access and device data."
+            },
+            {
+                "icon": "refresh",
+                "title": "Secure OTA Updates",
+                "description": "Firmware updates can be delivered securely without replacing the hardware."
+            },
+            {
+                "icon": "server",
+                "title": "Protected Infrastructure",
+                "description": "Secure backend infrastructure supports reliable smart home communication."
+            }
+        ]
+    },
+
+    "features": {
+        "tag": "WHY SIGMACORE TECHNOLOGY",
+        "title": "Everything You Need for a Smarter Home",
+        "description": "SigmaCore India combines modern hardware, intelligent software and secure cloud services to deliver a premium smart home experience.",
+        "items": [
+            {
+                "icon": "wifi",
+                "title": "WiFi 2.4 GHz",
+                "description": "Stable wireless communication for uninterrupted device control."
+            },
+            {
+                "icon": "bluetooth",
+                "title": "Bluetooth BLE 5.0",
+                "description": "Fast pairing, low power consumption and instant local communication."
+            },
+            {
+                "icon": "cloud",
+                "title": "Cloud Control",
+                "description": "Secure remote access to monitor and manage your home from anywhere."
+            },
+            {
+                "icon": "smartphone",
+                "title": "Mobile Application",
+                "description": "Control every connected device through a modern and intuitive mobile app."
+            },
+            {
+                "icon": "mic",
+                "title": "Voice Assistant",
+                "description": "Compatible with Amazon Alexa and Google Assistant for hands-free control."
+            },
+            {
+                "icon": "clock",
+                "title": "Scheduling",
+                "description": "Automate your daily routine with timers and custom schedules."
+            },
+            {
+                "icon": "workflow",
+                "title": "Scene Automation",
+                "description": "Control multiple appliances simultaneously using personalized scenes."
+            },
+            {
+                "icon": "bell",
+                "title": "Instant Notifications",
+                "description": "Receive important alerts and real-time device activity updates."
+            },
+            {
+                "icon": "users",
+                "title": "Family Sharing",
+                "description": "Securely share smart home access with family members."
+            },
+            {
+                "icon": "shield",
+                "title": "Enterprise Security",
+                "description": "Advanced protection using encrypted communication and secure authentication."
+            },
+            {
+                "icon": "refresh",
+                "title": "OTA Updates",
+                "description": "Receive firmware improvements and new features without replacing hardware."
+            }
+        ]
+    },
+
+    "faq": [
+        {
+            "question": "Does SigmaCore India require an internet connection?",
+            "answer": "No. SigmaCore India smart switches support Bluetooth BLE for local control. Internet connectivity is only required for remote access and cloud features."
+        },
+        {
+            "question": "Which connectivity technologies are supported?",
+            "answer": "SigmaCore India products support WiFi 2.4 GHz and Bluetooth BLE 5.0 for local and remote smart home control."
+        },
+        {
+            "question": "Can I control SigmaCore devices with my mobile phone?",
+            "answer": "Yes. SigmaCore India provides mobile application control for connected smart home devices."
+        },
+        {
+            "question": "Does SigmaCore support voice assistants?",
+            "answer": "Yes. Compatible SigmaCore products can integrate with Google Assistant and Amazon Alexa."
+        }
+    ]
+}

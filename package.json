@@ -1,0 +1,10 @@
+{
+  "name": "sigma-core-india",
+  "private": true,
+  "scripts": {
+    "setup": "npm install --prefix frontend",
+    "api": "cd frontend && php -S localhost:8000 dev-router.php",
+    "dev": "npm run dev --prefix frontend",
+    "build": "npm run build --prefix frontend"
+  }
+}

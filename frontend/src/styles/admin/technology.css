@@ -1,0 +1,884 @@
+/* ==========================================================
+   SIGMACORE INDIA
+   ADMIN TECHNOLOGY
+========================================================== */
+
+
+/* ==========================================================
+   MAIN PAGE
+========================================================== */
+
+.admin-technology {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+
+/* ==========================================================
+   PAGE HEADER
+========================================================== */
+
+.technology-page-header {
+    width: 100%;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 24px;
+}
+
+.technology-page-header h1 {
+    margin: 0;
+
+    color: var(--text, #0f172a);
+
+    font-size: 30px;
+    font-weight: 700;
+
+    line-height: 1.25;
+}
+
+.technology-page-header p {
+    margin: 7px 0 0;
+
+    max-width: 760px;
+
+    color: #64748b;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   HEADER ACTIONS
+========================================================== */
+
+.technology-header-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+/* ==========================================================
+   SECONDARY BUTTON
+========================================================== */
+
+.technology-secondary-btn {
+    min-height: 42px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 0 15px;
+
+    background: #ffffff;
+
+    border: 1px solid #dbe3ee;
+
+    border-radius: 10px;
+
+    color: #475569;
+
+    font-family: inherit;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.technology-secondary-btn:hover:not(:disabled) {
+    background: #f8fafc;
+
+    border-color: #bfdbfe;
+
+    color: #2563eb;
+}
+
+.technology-secondary-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.technology-secondary-btn:disabled {
+    opacity: 0.55;
+
+    cursor: not-allowed;
+}
+
+
+/* ==========================================================
+   ALERT
+========================================================== */
+
+.technology-alert {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 13px 15px;
+
+    background: #fff7ed;
+
+    border: 1px solid #fed7aa;
+
+    border-radius: 10px;
+
+    color: #c2410c;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   SUMMARY CARDS
+========================================================== */
+
+.technology-summary {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+.technology-summary-card {
+    min-width: 0;
+
+    padding: 17px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.technology-summary-card strong {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #2563eb;
+
+    font-size: 24px;
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+.technology-summary-card span {
+    display: block;
+
+    color: #64748b;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    line-height: 1.4;
+}
+
+
+/* ==========================================================
+   FORM
+========================================================== */
+
+.technology-form {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+}
+
+
+/* ==========================================================
+   FORM CARD
+========================================================== */
+
+.technology-form-card {
+    width: 100%;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+
+/* ==========================================================
+   COLLAPSIBLE SECTION HEADER
+========================================================== */
+
+.technology-section-header {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 20px 22px;
+
+    background: #ffffff;
+
+    border: 0;
+
+    color: inherit;
+
+    font-family: inherit;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease;
+}
+
+.technology-section-header:hover {
+    background: #f8fafc;
+}
+
+.technology-section-header > div {
+    min-width: 0;
+}
+
+.technology-section-header h2 {
+    margin: 0;
+
+    color: #0f172a;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    line-height: 1.35;
+}
+
+.technology-section-header p {
+    margin: 5px 0 0;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+.technology-section-header > svg {
+    flex-shrink: 0;
+
+    color: #64748b;
+}
+
+
+/* ==========================================================
+   SECTION BODY
+========================================================== */
+
+.technology-section-body {
+    padding: 0 22px 22px;
+
+    border-top: 1px solid #eef2f7;
+}
+
+
+/* ==========================================================
+   FORM GRID
+========================================================== */
+
+.technology-form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+
+    padding-top: 20px;
+}
+
+
+/* ==========================================================
+   FORM GROUP
+========================================================== */
+
+.technology-form-group {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.technology-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.technology-form-group label {
+    color: #334155;
+
+    font-size: 12px;
+    font-weight: 650;
+
+    line-height: 1.4;
+}
+
+
+/* ==========================================================
+   FORM INPUTS
+========================================================== */
+
+.technology-form-group input,
+.technology-form-group textarea {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 11px 12px;
+
+    background: #ffffff;
+
+    border: 1px solid #dbe3ee;
+
+    border-radius: 9px;
+
+    outline: none;
+
+    color: #0f172a;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.technology-form-group input {
+    min-height: 42px;
+}
+
+.technology-form-group textarea {
+    min-height: 100px;
+
+    resize: vertical;
+}
+
+.technology-form-group input::placeholder,
+.technology-form-group textarea::placeholder {
+    color: #94a3b8;
+}
+
+.technology-form-group input:hover,
+.technology-form-group textarea:hover {
+    border-color: #cbd5e1;
+}
+
+.technology-form-group input:focus,
+.technology-form-group textarea:focus {
+    background: #ffffff;
+
+    border-color: #93c5fd;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+
+/* ==========================================================
+   FEATURE ITEMS
+========================================================== */
+
+.technology-items {
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+    padding-top: 20px;
+}
+
+
+/* ==========================================================
+   FEATURE ITEM
+========================================================== */
+
+.technology-item {
+    position: relative;
+
+    width: 100%;
+
+    padding: 18px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+}
+
+.technology-item:hover {
+    border-color: #dbeafe;
+}
+
+
+/* ==========================================================
+   FEATURE ITEM GRID
+========================================================== */
+
+.technology-item-grid {
+    display: grid;
+
+    grid-template-columns:
+        180px minmax(0, 1fr);
+
+    gap: 16px;
+}
+
+.technology-item-grid .full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* ==========================================================
+   DELETE BUTTON
+========================================================== */
+
+.technology-delete-btn {
+    min-height: 37px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    margin-top: 14px;
+
+    padding: 0 12px;
+
+    background: #fff1f2;
+
+    border: 1px solid #fecdd3;
+
+    border-radius: 8px;
+
+    color: #e11d48;
+
+    font-family: inherit;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.technology-delete-btn:hover {
+    background: #ffe4e6;
+
+    border-color: #fda4af;
+
+    color: #be123c;
+}
+
+
+/* ==========================================================
+   ADD BUTTON
+========================================================== */
+
+.technology-add-btn {
+    min-height: 40px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    margin-top: 16px;
+
+    padding: 0 14px;
+
+    background: #eff6ff;
+
+    border: 1px solid #bfdbfe;
+
+    border-radius: 9px;
+
+    color: #2563eb;
+
+    font-family: inherit;
+
+    font-size: 12px;
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.technology-add-btn:hover {
+    background: #dbeafe;
+
+    border-color: #93c5fd;
+}
+
+.technology-add-btn:active {
+    transform: scale(0.98);
+}
+
+
+/* ==========================================================
+   FINAL ACTIONS
+========================================================== */
+
+.technology-form-actions {
+    width: 100%;
+
+    display: flex;
+    justify-content: flex-end;
+
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.technology-save-btn {
+    min-height: 46px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 0 20px;
+
+    background: #2563eb;
+
+    border: 1px solid #2563eb;
+
+    border-radius: 10px;
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 13px;
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.15s ease;
+}
+
+.technology-save-btn:hover:not(:disabled) {
+    background: #1d4ed8;
+
+    border-color: #1d4ed8;
+
+    box-shadow:
+        0 8px 18px rgba(37, 99, 235, 0.18);
+
+    transform: translateY(-1px);
+}
+
+.technology-save-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.technology-save-btn:disabled {
+    opacity: 0.55;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+}
+
+
+/* ==========================================================
+   LOADING
+========================================================== */
+
+.technology-loading {
+    min-height: 360px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 30px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 15px;
+
+    color: #64748b;
+
+    text-align: center;
+}
+
+.technology-loading p {
+    margin: 0;
+
+    font-size: 14px;
+}
+
+.technology-loading-icon {
+    animation: technology-spin 1s linear infinite;
+
+    color: #2563eb;
+}
+
+@keyframes technology-spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* ==========================================================
+   ERROR
+========================================================== */
+
+.technology-error {
+    min-height: 260px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    padding: 30px;
+
+    background: #ffffff;
+
+    border: 1px solid #fecaca;
+
+    border-radius: 15px;
+
+    color: #dc2626;
+}
+
+.technology-error h2 {
+    margin: 0 0 5px;
+
+    color: #991b1b;
+
+    font-size: 18px;
+}
+
+.technology-error p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+
+/* ==========================================================
+   RESPONSIVE — 1100px
+========================================================== */
+
+@media (max-width: 1100px) {
+
+    .technology-summary {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ==========================================================
+   RESPONSIVE — 900px
+========================================================== */
+
+@media (max-width: 900px) {
+
+    .technology-page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .technology-header-actions {
+        align-self: flex-start;
+    }
+
+    .technology-summary {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .technology-item-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ==========================================================
+   RESPONSIVE — 700px
+========================================================== */
+
+@media (max-width: 700px) {
+
+    .technology-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .technology-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .technology-form-group.full-width {
+        grid-column: auto;
+    }
+
+    .technology-section-header {
+        padding: 17px;
+    }
+
+    .technology-section-body {
+        padding: 0 17px 17px;
+    }
+
+    .technology-item {
+        padding: 15px;
+    }
+
+    .technology-form-actions {
+        justify-content: stretch;
+    }
+
+    .technology-save-btn {
+        width: 100%;
+    }
+
+}
+
+
+/* ==========================================================
+   RESPONSIVE — 480px
+========================================================== */
+
+@media (max-width: 480px) {
+
+    .technology-page-header h1 {
+        font-size: 25px;
+    }
+
+    .technology-page-header p {
+        font-size: 13px;
+    }
+
+    .technology-header-actions {
+        width: 100%;
+    }
+
+    .technology-secondary-btn {
+        width: 100%;
+    }
+
+    .technology-summary-card {
+        padding: 15px;
+    }
+
+    .technology-section-header h2 {
+        font-size: 16px;
+    }
+
+    .technology-section-header p {
+        font-size: 12px;
+    }
+
+    .technology-form-card {
+        border-radius: 12px;
+    }
+
+    .technology-form-group input,
+    .technology-form-group textarea {
+        font-size: 13px;
+    }
+
+    .technology-delete-btn,
+    .technology-add-btn {
+        width: 100%;
+    }
+
+    .technology-error {
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+}

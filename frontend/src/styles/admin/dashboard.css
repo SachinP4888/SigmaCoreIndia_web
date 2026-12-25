@@ -1,0 +1,311 @@
+/* ===================================================
+   SigmaCore India
+   Dashboard
+=================================================== */
+
+.admin-dashboard{
+    display:flex;
+    flex-direction:column;
+    gap:30px;
+}
+
+/* ===================================================
+   Cards
+=================================================== */
+
+.dashboard-cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:24px;
+}
+
+.dashboard-card{
+    background:#ffffff;
+    border-radius:20px;
+    padding:28px;
+
+    display:flex;
+    align-items:center;
+    gap:20px;
+
+    border:1px solid rgba(0,0,0,.06);
+
+    box-shadow:0 12px 35px rgba(15,23,42,.05);
+
+    transition:.3s ease;
+}
+
+.dashboard-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 20px 45px rgba(15,23,42,.10);
+}
+
+.dashboard-card-icon{
+    width:65px;
+    height:65px;
+
+    border-radius:18px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    flex-shrink:0;
+}
+
+.dashboard-card-content{
+    display:flex;
+    flex-direction:column;
+}
+
+.dashboard-card-content h2{
+    font-size:34px;
+    color:var(--text);
+    margin-bottom:4px;
+}
+
+.dashboard-card-content h4{
+    font-size:16px;
+    font-weight:600;
+    color:var(--text);
+    margin-bottom:4px;
+}
+
+.dashboard-card-content span{
+    font-size:14px;
+    color:#10b981;
+    font-weight:500;
+}
+
+/* ===================================================
+   Grid
+=================================================== */
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:25px;
+}
+
+.dashboard-left,
+.dashboard-right{
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+}
+
+/* ===================================================
+   Common Section
+=================================================== */
+
+.dashboard-section{
+    background:#ffffff;
+    border-radius:20px;
+    border:1px solid rgba(0,0,0,.06);
+    box-shadow:0 12px 35px rgba(15,23,42,.05);
+    padding:28px;
+}
+
+.dashboard-section-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:24px;
+}
+
+.dashboard-section-header h2{
+    font-size:22px;
+    color:var(--text);
+}
+
+.dashboard-view-all{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    color:var(--secondary);
+
+    font-size:14px;
+    font-weight:600;
+}
+
+/* ===================================================
+   Activity
+=================================================== */
+
+.activity-list{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.activity-item{
+    display:flex;
+    align-items:flex-start;
+    gap:18px;
+
+    padding-bottom:18px;
+
+    border-bottom:1px solid rgba(0,0,0,.06);
+}
+
+.activity-item:last-child{
+    border:none;
+    padding-bottom:0;
+}
+
+.activity-icon{
+    width:48px;
+    height:48px;
+
+    border-radius:14px;
+
+    background:rgba(37,99,235,.10);
+
+    color:var(--secondary);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.activity-content{
+    flex:1;
+}
+
+.activity-content h4{
+    font-size:16px;
+    margin-bottom:4px;
+}
+
+.activity-content p{
+    font-size:14px;
+    color:var(--text-light);
+}
+
+.activity-time{
+    font-size:13px;
+    color:var(--text-light);
+}
+
+/* ===================================================
+   Latest Products
+=================================================== */
+
+.latest-products,
+.latest-enquiries{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.latest-product-item,
+.latest-enquiry-item{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.latest-product-icon,
+.latest-enquiry-icon{
+    width:46px;
+    height:46px;
+
+    border-radius:12px;
+
+    background:rgba(37,99,235,.10);
+
+    color:var(--secondary);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.latest-product-content,
+.latest-enquiry-content{
+    flex:1;
+}
+
+.latest-product-content h4,
+.latest-enquiry-content h4{
+    font-size:15px;
+    margin-bottom:3px;
+}
+
+.latest-product-content p,
+.latest-enquiry-content p{
+    font-size:13px;
+    color:var(--text-light);
+}
+
+/* ===================================================
+   Status
+=================================================== */
+
+.product-status,
+.enquiry-status{
+    padding:6px 12px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.active,
+.replied{
+    /* background:#dcfce7; */
+    color:#15803d;
+}
+
+.draft,
+.pending{
+    background:#fef3c7;
+    color:#b45309;
+}
+
+.new{
+    background:#dbeafe;
+    color:#1d4ed8;
+}
+
+/* ===================================================
+   Responsive
+=================================================== */
+
+@media(max-width:1200px){
+
+    .dashboard-cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .dashboard-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .dashboard-cards{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:576px){
+
+    .dashboard-card{
+        padding:20px;
+    }
+
+    .dashboard-section{
+        padding:20px;
+    }
+
+    .dashboard-section-header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:12px;
+    }
+
+}

@@ -1,0 +1,330 @@
+[
+  {
+    "id": 1,
+    "slug": "4-module-smart-switch",
+    "name": "4 Module Smart Switch",
+    "model": "SCI-4M-01",
+    "series": "SigmaCore Smart Series",
+    "category": "Smart Switch",
+    "modules": 4,
+    "featured": true,
+    "bestSeller": true,
+    "newArrival": true,
+    "rating": 5,
+    "image": "/images/products/4-module.svg",
+    "gallery": [
+      "/images/products/4-module.svg"
+    ],
+    "shortDescription": "Premium WiFi + Bluetooth Smart Touch Switch with Mobile App, Voice Assistant and Remote Control.",
+    "longDescription": "The SigmaCore India 4 Module Smart Switch combines premium design with advanced smart home technology. Control your appliances using the SigmaCore mobile app, touch panel, remote control, or voice assistants like Google Assistant and Amazon Alexa. Designed with tempered glass, fire-resistant materials, and secure cloud connectivity for a modern smart home experience.",
+    "connectivity": [
+      "WiFi 2.4 GHz",
+      "Bluetooth BLE 5.0",
+      "Internet Connectivity"
+    ],
+    "control": [
+      "Mobile App",
+      "Voice Assistant",
+      "Touch Panel",
+      "Remote Control"
+    ],
+    "smartFeatures": [
+      "Timer & Scheduling",
+      "Scene Automation",
+      "Device Sharing",
+      "OTA Firmware Update"
+    ],
+    "compatibility": [
+      "Android",
+      "iOS",
+      "Google Assistant",
+      "Amazon Alexa"
+    ],
+    "specifications": {
+      "Model": "SCI-4M-01",
+      "Series": "SigmaCore Smart Series",
+      "Modules": "4",
+      "Input Voltage": "110V - 240V AC",
+      "Rated Current": "10A",
+      "Power Frequency": "50/60 Hz",
+      "Wireless Connectivity": "WiFi + Bluetooth BLE",
+      "WiFi Frequency": "2.4 GHz",
+      "Bluetooth Version": "BLE 5.0",
+      "Internet": "Supported",
+      "Mobile App": "SigmaCore Smart",
+      "Voice Assistant": "Amazon Alexa & Google Assistant",
+      "Touch Panel": "Capacitive Tempered Glass",
+      "Remote Control": "Supported",
+      "Body Material": "Fire Resistant Polycarbonate",
+      "Front Panel": "Scratch Resistant Toughened Glass",
+      "LED Indicator": "Blue",
+      "Operating Temperature": "-10°C to 55°C",
+      "Humidity": "10% - 90% RH",
+      "Installation": "Standard Modular Wall Box",
+      "Protection": "Overload & Surge Protection",
+      "Firmware Update": "OTA (Over The Air)",
+      "Warranty": "2 Years"
+    },
+    "downloads": {},
+    "seo": {
+      "title": "SigmaCore India 4 Module Smart Switch",
+      "description": "Premium 4 Module Smart Touch Switch with WiFi, Bluetooth, Mobile App, Voice Assistant and Remote Control.",
+      "keywords": [
+        "4 Module Smart Switch",
+        "Smart Touch Switch",
+        "WiFi Switch",
+        "Bluetooth Switch",
+        "SigmaCore India",
+        "Home Automation"
+      ]
+    },
+    "status": "active",
+    "stock": true,
+    "createdAt": "2026-07-01",
+    "updatedAt": "2026-07-01"
+  },
+  {
+    "id": 2,
+    "slug": "6-module-smart-switch",
+    "name": "6 Module Smart Switch",
+    "model": "SCI-6M-01",
+    "series": "SigmaCore Smart Series",
+    "category": "Smart Switch",
+    "modules": 6,
+    "featured": true,
+    "bestSeller": false,
+    "newArrival": true,
+    "rating": 5,
+    "image": "/images/products/6-module.svg",
+    "gallery": [
+      "/images/products/6-module.svg"
+    ],
+    "shortDescription": "Premium 6 Module Smart Touch Switch with WiFi, Bluetooth, Mobile App, Voice Assistant and Remote Control.",
+    "longDescription": "The SigmaCore India 6 Module Smart Switch is designed for modern homes that require more control points without compromising on style. Featuring WiFi, Bluetooth BLE, cloud connectivity, mobile app control, touch operation, remote control, and voice assistant integration, it offers a premium smart home experience with a sleek tempered glass finish.",
+    "connectivity": [
+      "WiFi 2.4 GHz",
+      "Bluetooth BLE 5.0",
+      "Internet Connectivity"
+    ],
+    "control": [
+      "Mobile App",
+      "Voice Assistant",
+      "Touch Panel",
+      "Remote Control"
+    ],
+    "smartFeatures": [
+      "Timer & Scheduling",
+      "Scene Automation",
+      "Device Sharing",
+      "OTA Firmware Update"
+    ],
+    "compatibility": [
+      "Android",
+      "iOS",
+      "Google Assistant",
+      "Amazon Alexa"
+    ],
+    "specifications": {
+      "Model": "SCI-6M-01",
+      "Series": "SigmaCore Smart Series",
+      "Modules": "6",
+      "Input Voltage": "110V - 240V AC",
+      "Rated Current": "10A",
+      "Power Frequency": "50/60 Hz",
+      "Wireless Connectivity": "WiFi + Bluetooth BLE",
+      "WiFi Frequency": "2.4 GHz",
+      "Bluetooth Version": "BLE 5.0",
+      "Internet": "Supported",
+      "Mobile App": "SigmaCore Smart",
+      "Voice Assistant": "Amazon Alexa & Google Assistant",
+      "Touch Panel": "Capacitive Tempered Glass",
+      "Remote Control": "Supported",
+      "Body Material": "Fire Resistant Polycarbonate",
+      "Front Panel": "Scratch Resistant Toughened Glass",
+      "LED Indicator": "Blue",
+      "Operating Temperature": "-10°C to 55°C",
+      "Humidity": "10% - 90% RH",
+      "Installation": "Standard Modular Wall Box",
+      "Protection": "Overload Protection",
+      "Surge Protection": "Supported",
+      "Child Lock": "Supported",
+      "Maximum Load": "10A Per Channel",
+      "Firmware Update": "OTA (Over The Air)",
+      "Warranty": "2 Years"
+    },
+    "downloads": {},
+    "seo": {
+      "title": "SigmaCore India 6 Module Smart Switch",
+      "description": "Premium 6 Module Smart Touch Switch with WiFi, Bluetooth, Mobile App, Voice Assistant and Remote Control.",
+      "keywords": [
+        "6 Module Smart Switch",
+        "WiFi Smart Switch",
+        "Bluetooth Smart Switch",
+        "Smart Touch Switch",
+        "SigmaCore India",
+        "Home Automation"
+      ]
+    },
+    "status": "active",
+    "stock": true,
+    "createdAt": "2026-07-01",
+    "updatedAt": "2026-07-01"
+  },
+  {
+    "id": 3,
+    "slug": "8-module-smart-switch",
+    "name": "8 Module Smart Switch",
+    "model": "SCI-8M-01",
+    "series": "SigmaCore Smart Series",
+    "category": "Smart Switch",
+    "modules": 8,
+    "featured": true,
+    "bestSeller": true,
+    "newArrival": false,
+    "rating": 5,
+    "image": "/images/products/8-module.svg",
+    "gallery": [
+      "/images/products/8-module.svg"
+    ],
+    "shortDescription": "Premium 8 Module Smart Touch Switch with WiFi, Bluetooth, Mobile App, Voice Assistant and Remote Control.",
+    "longDescription": "The SigmaCore India 8 Module Smart Switch is designed for premium homes, villas, offices, hotels, and commercial spaces. It offers advanced smart home automation with WiFi, Bluetooth BLE, cloud connectivity, touch control, remote control, and voice assistant integration. Built with premium tempered glass and high-quality fire-resistant materials for reliable performance.",
+    "connectivity": [
+      "WiFi 2.4 GHz",
+      "Bluetooth BLE 5.0",
+      "Internet Connectivity"
+    ],
+    "control": [
+      "Mobile App",
+      "Voice Assistant",
+      "Touch Panel",
+      "Remote Control"
+    ],
+    "smartFeatures": [
+      "Timer & Scheduling",
+      "Scene Automation",
+      "Device Sharing",
+      "OTA Firmware Update"
+    ],
+    "compatibility": [
+      "Android",
+      "iOS",
+      "Google Assistant",
+      "Amazon Alexa"
+    ],
+    "specifications": {
+      "Model": "SCI-8M-01",
+      "Series": "SigmaCore Smart Series",
+      "Modules": "8",
+      "Input Voltage": "110V - 240V AC",
+      "Rated Current": "10A",
+      "Power Frequency": "50/60 Hz",
+      "Wireless Connectivity": "WiFi + Bluetooth BLE",
+      "WiFi Frequency": "2.4 GHz",
+      "Bluetooth Version": "BLE 5.0",
+      "Internet": "Supported",
+      "Mobile App": "SigmaCore Smart",
+      "Voice Assistant": "Amazon Alexa & Google Assistant",
+      "Touch Panel": "Capacitive Tempered Glass",
+      "Remote Control": "Supported",
+      "Body Material": "Fire Resistant Polycarbonate",
+      "Front Panel": "Scratch Resistant Toughened Glass",
+      "LED Indicator": "Blue",
+      "Operating Temperature": "-10°C to 55°C",
+      "Humidity": "10% - 90% RH",
+      "Installation": "Standard Modular Wall Box",
+      "Protection": "Overload Protection",
+      "Surge Protection": "Supported",
+      "Child Lock": "Supported",
+      "Maximum Load": "10A Per Channel",
+      "Firmware Update": "OTA (Over The Air)",
+      "Warranty": "2 Years"
+    },
+    "downloads": {},
+    "seo": {
+      "title": "SigmaCore India 8 Module Smart Switch",
+      "description": "Premium 8 Module Smart Touch Switch with WiFi, Bluetooth, Mobile App, Voice Assistant and Remote Control.",
+      "keywords": [
+        "8 Module Smart Switch",
+        "WiFi Smart Switch",
+        "Bluetooth Smart Switch",
+        "Smart Touch Switch",
+        "SigmaCore India",
+        "Home Automation"
+      ]
+    },
+    "status": "active",
+    "stock": true,
+    "createdAt": "2026-07-01",
+    "updatedAt": "2026-07-01"
+  },
+  {
+    "id": 4,
+    "slug": "smart-bulb",
+    "name": "Smart Bulb",
+    "model": "",
+    "series": "SigmaCore Smart Series",
+    "category": "Smart Lighting",
+    "featured": true,
+    "image": "/images/products/smart-bulb.svg",
+    "gallery": [
+      "/images/products/smart-bulb.svg"
+    ],
+    "shortDescription": "Control your light from your phone: on, off, dim and schedule.",
+    "longDescription": "The SigmaCore Smart Bulb lets you switch and dim lights without leaving your seat, and set timings so lights turn on and off by themselves.",
+    "connectivity": [
+      "WiFi 2.4 GHz"
+    ],
+    "control": [
+      "Mobile App",
+      "Voice Assistant"
+    ],
+    "smartFeatures": [
+      "Timer & Scheduling",
+      "Scene Automation"
+    ],
+    "compatibility": [],
+    "specifications": {},
+    "downloads": {},
+    "status": "active",
+    "stock": true,
+    "seo": {
+      "title": "SigmaCore India Smart Bulb",
+      "description": "Control your light from your phone: on, off, dim and schedule.",
+      "keywords": [
+        "Smart Bulb",
+        "Home Automation"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "slug": "water-level-indicator",
+    "name": "Water Level Indicator",
+    "model": "",
+    "series": "SigmaCore Smart Series",
+    "category": "Water Management",
+    "featured": true,
+    "image": "/images/products/water-level-indicator.svg",
+    "gallery": [
+      "/images/products/water-level-indicator.svg"
+    ],
+    "shortDescription": "See your tank level at a glance and avoid overflow or an empty tank.",
+    "longDescription": "The SigmaCore Water Level Indicator shows how full your tank is, so you know when to run the pump and when to stop it.",
+    "connectivity": [],
+    "control": [],
+    "smartFeatures": [],
+    "compatibility": [],
+    "specifications": {},
+    "downloads": {},
+    "status": "active",
+    "stock": true,
+    "seo": {
+      "title": "SigmaCore India Water Level Indicator",
+      "description": "See your tank level at a glance and avoid overflow or an empty tank.",
+      "keywords": [
+        "Water Level Indicator",
+        "Home Automation"
+      ]
+    }
+  }
+]

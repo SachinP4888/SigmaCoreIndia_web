@@ -1,0 +1,8 @@
+# Nothing in here may run as a program
+Require all granted
+RemoveHandler .php .phtml .phar
+RemoveType .php .phtml .phar
+<FilesMatch "\.(php|phtml|phar)$">
+Require all denied
+</FilesMatch>
+Options -ExecCGI -Indexes

@@ -1,0 +1,37 @@
+.nav { position: fixed; inset: 0 0 auto; z-index: 50; background: rgba(255, 255, 255, .94); backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: var(--transition); }
+.nav.solid { border-color: var(--border); box-shadow: var(--shadow-sm); }
+.nav-row { display: flex; align-items: center; gap: 20px; height: 78px; }
+.brand img { width: 190px; }
+.nav nav { display: flex; gap: 4px; margin-inline: auto; }
+.nav nav a { padding: 8px 13px; border-radius: 999px; font-size: 14.5px; font-weight: 700; color: var(--text-light); }
+.nav nav a:hover { color: var(--text); background: var(--background-light); }
+.nav nav a.active { color: var(--secondary); background: #eaf1ff; }
+.nav-cta { padding: 11px 20px; }
+.nav-toggle { display: none; padding: 8px; }
+
+.footer { background: var(--primary); color: #cbd5e1; padding-top: 70px; font-size: 14.5px; }
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1.4fr; gap: 34px; padding-bottom: 50px; }
+.footer img { width: 200px; margin-bottom: 18px; }
+.footer p { color: #94a3b8; }
+.footer h3 { color: #fff; font-size: 15px; margin-bottom: 16px; }
+.footer-grid > div > a:not(:has(svg)), .footer-grid > div > a, .footer-grid > div > span { display: flex; gap: 10px; margin-bottom: 10px; overflow-wrap: anywhere; }
+.footer-grid svg { flex: none; margin-top: 4px; }
+.footer a:hover { color: #67e8f9; }
+.socials { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; text-transform: capitalize; }
+.footer-base { border-top: 1px solid #ffffff1a; padding: 22px 0; font-size: 13.5px; color: #94a3b8; }
+.whatsapp { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #16a34a; color: #fff; box-shadow: var(--shadow-lg); }
+
+@media (max-width: 1100px) {
+    .nav-toggle { display: block; }
+    .nav-cta { margin-left: auto; }
+    .nav nav { display: none; position: absolute; top: 78px; left: 0; right: 0; flex-direction: column; padding: 14px 20px 20px; background: #fff; border-bottom: 1px solid var(--border); max-height: calc(100vh - 78px); overflow: auto; }
+    .nav nav.open { display: flex; }
+    .footer-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 620px) {
+    .brand img { width: 150px; }
+    .nav-cta { display: none; }
+    .nav-toggle { margin-left: auto; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid > div:first-child, .footer-grid > div:last-child { grid-column: 1 / -1; }
+}

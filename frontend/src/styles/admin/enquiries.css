@@ -1,0 +1,11 @@
+.admin-enquiries { display: grid; gap: 16px; }
+.enquiry-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px; }
+.enquiry-card header { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+.enquiry-card header > div { flex: 1; min-width: 220px; }
+.enquiry-card select { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 10px; background: #fff; }
+.enquiry-card button { padding: 8px; color: var(--danger); }
+.enquiry-message { margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.settings-form { display: grid; gap: 14px; max-width: 640px; }
+.settings-form label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+.settings-form input { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px 12px; font-weight: 400; }
+.settings-form .btn { justify-self: start; color: #fff; }
