@@ -1,52 +1,76 @@
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
 import { Seo, PageHero, Section, Features, Steps, CtaBand } from "../../components/website/ui/Blocks";
 import { reasons, audiences } from "../../data/content";
 
 const values = [
-    { icon: "hand", title: "Simplicity", text: "If a feature is hard to use, it has not made life easier." },
-    { icon: "shield", title: "Responsibility", text: "Electrical products sit inside your walls. We treat that seriously." },
-    { icon: "support", title: "Honest help", text: "We suggest what you need, and say so when you do not need more." },
+    { icon: "hand", title: "Human-First Simplicity", text: "Smart technology should feel effortless for children, parents, and elders alike—never complicated." },
+    { icon: "shield", title: "Uncompromising Electrical Safety", text: "Because our hardware sits inside your walls, every board is engineered with fire-retardant housings and surge isolation." },
+    { icon: "support", title: "Transparent Engineering Advice", text: "We recommend only what fits your actual floor plan and wiring—no bloated packages or unnecessary hubs." },
 ];
+
 const process = [
-    { title: "Listen", text: "We start from everyday problems people describe." },
-    { title: "Design", text: "Electronics, firmware and enclosure are planned together." },
-    { title: "Manufacture", text: "We build the equipment ourselves." },
-    { title: "Support", text: "Feedback from real use shapes the next version." },
+    { title: "Real-World Discovery", text: "We study everyday Indian household routines—from geyser schedules to overhead water tank checks." },
+    { title: "Integrated R&D", text: "PCB hardware, embedded firmware, and companion mobile apps are architected together in-house." },
+    { title: "Precision Manufacturing", text: "Every unit undergoes strict load, thermal, and wireless reliability testing before leaving our facility." },
+    { title: "Continuous Evolution", text: "Customer feedback and over-the-air firmware updates keep every installed system getting better over time." },
 ];
 
 function About() {
     return (
         <>
-            <Seo title="About us" description="Sigma Core India designs and manufactures home automation equipment." />
-            <PageHero eyebrow="About us" title="We build things that make life easier" text="Sigma Core India designs and manufactures home automation equipment, from smart switch boards to water level indicators.">
-                <Link to="/products" className="button amber">See what we make</Link>
+            <Seo
+                title="About SigmaCore India"
+                description="SigmaCore India designs and manufactures retrofit smart home automation hardware, touch switchboards, and water controllers in India."
+            />
+            <PageHero
+                eyebrow="About SigmaCore India"
+                title="Indian-Engineered Automation Built for Everyday Living"
+                text="We design and manufacture reliable, retrofit-ready smart switchboards, intelligent lighting, and water management systems—built from the ground up for Indian homes."
+            >
+                <Link to="/products" className="button amber">
+                    Explore Our Range <ArrowRight size={18} />
+                </Link>
             </PageHero>
+
             <Section>
                 <div className="split">
                     <div>
-                        <span className="eyebrow">Our purpose</span>
-                        <h2>Less running around, more living</h2>
+                        <span className="eyebrow">Our Mission</span>
+                        <h2>Eliminate Daily Friction, Elevate Modern Comfort</h2>
                     </div>
                     <div>
-                        <p className="lead">Getting up to switch off a light. Climbing to the roof to check the tank. Wondering whether something was left on.</p>
-                        <p>These are small jobs, but they happen every day. We make equipment that handles them, using technology that stays out of your way. Because we design and manufacture it ourselves, we can improve it based on what our customers tell us.</p>
+                        <p className="lead">
+                            Walking room to room to switch off lights. Climbing stairs to check if the water tank is full. Worrying whether an appliance was left running.
+                        </p>
+                        <p>
+                            These small daily chores add up. At SigmaCore India, we build hardware that quietly takes care of them—fitting directly into standard Indian modular wall boxes with zero rewiring. Because we control both design and manufacturing in-house, every product is built to last and backed directly by the engineers who created it.
+                        </p>
                     </div>
                 </div>
             </Section>
-            <Section tone="tint" eyebrow="What we value" title="How we decide what to build">
+
+            <Section tone="tint" eyebrow="Core Principles" title="What Guides Every Product We Build">
                 <Features items={values} />
             </Section>
-            <Section eyebrow="How we work" title="From problem to product">
+
+            <Section eyebrow="Our Process" title="From Everyday Problem to Engineered Product">
                 <Steps items={process} />
             </Section>
-            <Section tone="tint" eyebrow="Why choose us" title="What you get with Sigma Core">
+
+            <Section tone="tint" eyebrow="The SigmaCore Advantage" title="Why Homeowners & Builders Trust Us">
                 <Features items={reasons} />
             </Section>
-            <Section eyebrow="Who we serve" title="Homes, businesses and partners">
+
+            <Section eyebrow="Who We Serve" title="Built for Residences, Workplaces & Projects">
                 <Features items={audiences} columns={4} />
             </Section>
-            <CtaBand title="Work with us" text="Customers, electricians, builders and dealers are welcome to get in touch." />
+
+            <CtaBand
+                title="Partner With SigmaCore India"
+                text="Whether you are upgrading a single home, wiring a commercial project, or exploring dealership opportunities—our team is ready to help."
+            />
         </>
     );
 }

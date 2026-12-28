@@ -111,3 +111,41 @@
     .timeline, .specs, .contact-form { grid-template-columns: 1fr; }
     .hero { padding-top: 116px; }
 }
+
+/* Contrast & Card Polish Overrides */
+.hero-upgraded .hero-pill {
+    background: rgba(103, 232, 249, 0.12);
+    border-color: rgba(103, 232, 249, 0.3);
+    color: #67e8f9;
+}
+.hero-upgraded .hero-metrics {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(10px);
+}
+.hero-upgraded .metric-item strong {
+    color: #fff;
+}
+.hero-upgraded .metric-item span {
+    color: #94a3b8;
+    opacity: 1;
+}
+.hero-upgraded .metric-divider {
+    background: rgba(255, 255, 255, 0.16);
+}
+.card.solution {
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.card.solution:hover {
+    transform: translateY(-6px);
+    border-color: #93c5fd;
+    box-shadow: 0 20px 44px -12px rgba(37, 99, 235, 0.15);
+}
+.timeline li {
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.timeline li:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(251, 191, 36, 0.45);
+}

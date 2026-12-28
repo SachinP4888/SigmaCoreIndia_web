@@ -430,3 +430,132 @@
     }
 
 }
+/* =========================================================
+   STANDARDIZED COMPACT ADMIN SCALE & SIDEBAR CATEGORIES
+========================================================= */
+.admin-layout,
+.admin-main {
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.admin-header .header-left h1 {
+    font-size: 1.25rem !important;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+.admin-header .header-breadcrumb {
+    font-size: 0.78rem !important;
+}
+
+.admin-header .header-profile-info h4 {
+    font-size: 0.84rem !important;
+    font-weight: 600;
+}
+
+.admin-header .header-profile-info span {
+    font-size: 0.72rem !important;
+}
+
+/* Sidebar Categories & Sub-Items */
+.sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px !important;
+}
+
+.sidebar-group {
+    margin-bottom: 4px;
+}
+
+.sidebar-group-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: color 0.15s ease, background 0.15s ease;
+}
+
+.sidebar-group-toggle:hover {
+    color: #475569;
+    background: rgba(148, 163, 184, 0.1);
+}
+
+.sidebar-sublist {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 2px;
+    padding-left: 4px;
+}
+
+.sidebar-link {
+    padding: 8px 12px !important;
+    font-size: 0.84rem !important;
+    font-weight: 500 !important;
+    border-radius: 8px !important;
+    gap: 10px !important;
+    min-height: 36px;
+}
+
+.sidebar-link.active {
+    font-weight: 600 !important;
+}
+
+.sidebar-logout {
+    padding: 9px 12px !important;
+    font-size: 0.84rem !important;
+}
+
+/* Standardized Admin Cards, Tables, Buttons & Inputs */
+.admin-main h2 {
+    font-size: 1.05rem !important;
+    font-weight: 700;
+}
+
+.admin-main h3 {
+    font-size: 0.95rem !important;
+    font-weight: 600;
+}
+
+.admin-main table th {
+    font-size: 0.75rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 9px 12px !important;
+}
+
+.admin-main table td {
+    font-size: 0.84rem !important;
+    padding: 10px 12px !important;
+}
+
+.admin-main input[type="text"],
+.admin-main input[type="email"],
+.admin-main input[type="password"],
+.admin-main input[type="number"],
+.admin-main select,
+.admin-main textarea {
+    font-size: 0.84rem !important;
+    padding: 8px 11px !important;
+    border-radius: 8px !important;
+}
+
+.admin-main .btn,
+.admin-main .button {
+    font-size: 0.82rem !important;
+    padding: 8px 14px !important;
+    border-radius: 8px !important;
+}

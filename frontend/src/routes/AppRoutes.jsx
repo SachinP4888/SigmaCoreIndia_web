@@ -26,6 +26,9 @@ import AdminTechnology from "../pages/admin/technology/Technology";
 import ProtectedRoute from "./ProtectedRoute";
 import Enquiries from "../pages/admin/enquiries/Enquiries";
 import Admins from "../pages/admin/admins/Admins";
+import Devices from "../pages/admin/iot/Devices";
+import Logs from "../pages/admin/iot/Logs";
+import Users from "../pages/admin/iot/Users";
 import Settings from "../pages/admin/settings/Settings";
 import ScrollToTop from "./ScrollToTop";
 
@@ -36,7 +39,6 @@ const AppRoutes = () => {
             <Routes>
                 <Route path="/" element={<WebsiteLayout />}>
                     <Route index element={<Home />} />
-                   
                     <Route path="about" element={<About />} />
                     <Route path="products" element={<ProductsPage />} />
                     <Route path="products/:slug" element={<WebsiteProductDetails />} />
@@ -56,6 +58,9 @@ const AppRoutes = () => {
                 <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
                     <Route index element={<Dashboard />} />
                     <Route path="dashboard" element={<Dashboard />} />
+                    <Route path="devices" element={<Devices />} />
+                    <Route path="logs" element={<Logs />} />
+                    <Route path="users" element={<Users />} />
                     <Route path="products" element={<Products />} />
                     <Route path="products/add" element={<AddProduct />} />
                     <Route path="products/edit/:id" element={<EditProduct />} />
