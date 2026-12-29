@@ -11,12 +11,13 @@ function Devices() {
     const [search, setSearch] = useState("");
     const [status, setStatus] = useState("all");
     const [selected, setSelected] = useState(null);
+    const [tab, setTab] = useState("events");
 
-    const load = async () => {
+    const load = async (refresh = false) => {
         setLoading(true);
         setError("");
         try {
-            setData(await getIotOverview({ limit: 50 }));
+            setData(await getIotOverview({ limit: 50, refresh: refresh ? "1" : "" }));
         } catch (err) {
             setError(err.message);
         } finally {
@@ -24,10 +25,11 @@ function Devices() {
         }
     };
 
-    useEffect(() => { load(); }, []);
+    useEffect(() => { load(false); }, []);
 
     const openDevice = async (uid) => {
         try {
+            setTab("events");
             setSelected(await getIotDeviceDetails(uid));
         } catch (err) {
             setError(err.message);
@@ -36,17 +38,18 @@ function Devices() {
 
     const list = (data.devices || []).filter((d) => {
         const q = search.toLowerCase();
-        const okQ = !q || String(d.uid).toLowerCase().includes(q) || String(d.model).toLowerCase().includes(q);
+        const ownerHit = (d.owners || []).some((o) => String(o.name + o.email).toLowerCase().includes(q));
+        const okQ = !q || ownerHit || String(d.uid + d.model).toLowerCase().includes(q);
         const okS = status === "all" || String(d.status).toLowerCase() === status;
         return okQ && okS;
     });
 
     const s = data.stats || {};
-    const card = { background: "#fff", padding: "20px", borderRadius: "12px", border: "1px solid #e2e8f0" };
+    const card = { background: "#fff", padding: "18px", borderRadius: "12px", border: "1px solid #e2e8f0" };
 
     return (
-        <div style={{ display: "grid", gap: "20px" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "14px" }}>
+        <div style={{ display: "grid", gap: "18px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))", gap: "14px" }}>
                 <div style={card}><span>Total Devices</span><h2>{s.totalDevices ?? 0}</h2></div>
                 <div style={card}><span>Online</span><h2 style={{ color: "#16a34a" }}>{s.onlineDevices ?? 0}</h2></div>
                 <div style={card}><span>Offline</span><h2 style={{ color: "#dc2626" }}>{s.offlineDevices ?? 0}</h2></div>
@@ -54,16 +57,16 @@ function Devices() {
             </div>
 
             <div style={card}>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", justifyContent: "space-between", marginBottom: "16px" }}>
-                    <h3 style={{ margin: 0 }}>Registered Devices</h3>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", justifyContent: "space-between", marginBottom: "14px" }}>
+                    <h3 style={{ margin: 0 }}>Registered Devices &amp; Owners</h3>
                     <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-                        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search UID or Model..." style={{ padding: "8px 12px", borderRadius: "8px", border: "1px solid #cbd5e1" }} />
-                        <select value={status} onChange={(e) => setStatus(e.target.value)} style={{ padding: "8px 12px", borderRadius: "8px", border: "1px solid #cbd5e1" }}>
+                        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search UID, model or owner..." />
+                        <select value={status} onChange={(e) => setStatus(e.target.value)}>
                             <option value="all">All Status</option>
                             <option value="online">Online</option>
                             <option value="offline">Offline</option>
                         </select>
-                        <button type="button" onClick={load} className="btn btn-outline" style={{ padding: "8px 12px" }}><RefreshCw size={15} /> Refresh</button>
+                        <button type="button" onClick={() => load(true)} className="btn btn-outline"><RefreshCw size={14} /> Refresh</button>
                     </div>
                 </div>
 
@@ -72,28 +75,29 @@ function Devices() {
                     <div style={{ overflowX: "auto" }}>
                         <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left" }}>
                             <thead>
-                                <tr style={{ borderBottom: "1px solid #e2e8f0", fontSize: "0.85rem", color: "#64748b" }}>
-                                    <th style={{ padding: "10px" }}>UID</th>
-                                    <th style={{ padding: "10px" }}>Model</th>
-                                    <th style={{ padding: "10px" }}>HW / FW</th>
-                                    <th style={{ padding: "10px" }}>Registered</th>
-                                    <th style={{ padding: "10px" }}>Last Seen</th>
-                                    <th style={{ padding: "10px" }}>Status</th>
-                                    <th style={{ padding: "10px" }}>Logs</th>
+                                <tr style={{ borderBottom: "1px solid #e2e8f0", color: "#64748b" }}>
+                                    <th>UID</th>
+                                    <th>Model / FW</th>
+                                    <th>Owner</th>
+                                    <th>Registered</th>
+                                    <th>Last Seen</th>
+                                    <th>Status</th>
+                                    <th>Inspect</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {list.map((d) => {
                                     const on = String(d.status).toLowerCase() === "online";
+                                    const primary = (d.owners || [])[0];
                                     return (
                                         <tr key={d.uid} style={{ borderBottom: "1px solid #f1f5f9" }}>
-                                            <td style={{ padding: "10px", fontWeight: 700 }}>{d.uid}</td>
-                                            <td style={{ padding: "10px" }}>{d.model}</td>
-                                            <td style={{ padding: "10px" }}>{d.hw} / v{d.fw}</td>
-                                            <td style={{ padding: "10px" }}>{fmt(d.created)}</td>
-                                            <td style={{ padding: "10px" }}>{fmt(d.last_com)}</td>
-                                            <td style={{ padding: "10px", color: on ? "#16a34a" : "#dc2626", fontWeight: 600 }}>{on ? "Online" : "Offline"}</td>
-                                            <td style={{ padding: "10px" }}><button type="button" onClick={() => openDevice(d.uid)} style={{ color: "#2563eb", fontWeight: 600 }}>History</button></td>
+                                            <td style={{ fontWeight: 700, fontFamily: "monospace" }}>{d.uid}</td>
+                                            <td>{d.model} <small>({d.hw} / v{d.fw})</small></td>
+                                            <td>{primary ? <>{primary.name}<br /><small>{primary.email}</small></> : <span style={{ color: "#94a3b8" }}>Unassigned</span>}</td>
+                                            <td>{fmt(d.created)}</td>
+                                            <td>{fmt(d.last_com)}</td>
+                                            <td style={{ color: on ? "#16a34a" : "#dc2626", fontWeight: 600 }}>{on ? "Online" : "Offline"}</td>
+                                            <td><button type="button" onClick={() => openDevice(d.uid)} style={{ color: "#2563eb", fontWeight: 600 }}>Details</button></td>
                                         </tr>
                                     );
                                 })}
@@ -106,14 +110,26 @@ function Devices() {
             {selected && (
                 <div style={{ ...card, border: "2px solid #2563eb" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "10px" }}>
-                        <strong>Device {selected.device?.uid} ({selected.device?.model})</strong>
+                        <strong>Device {selected.device?.uid} — {selected.device?.model}</strong>
                         <button type="button" onClick={() => setSelected(null)}><X size={18} /></button>
                     </div>
-                    {(selected.events || []).map((ev) => (
-                        <div key={ev.id} style={{ padding: "8px 0", borderBottom: "1px solid #f1f5f9", fontSize: "0.9rem" }}>
-                            <strong>[{ev.eventType}]</strong> {ev.message} — <small>{fmt(ev.created)}</small>
-                        </div>
-                    ))}
+                    <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "12px" }}>
+                        {["events", "owners", "topics", "connections", "errors"].map((t) => (
+                            <button key={t} type="button" onClick={() => setTab(t)} className={tab === t ? "btn btn-primary" : "btn btn-outline"}>
+                                {t.toUpperCase()} ({(selected[t] || []).length})
+                            </button>
+                        ))}
+                    </div>
+                    <div style={{ display: "grid", gap: "6px" }}>
+                        {(selected[tab] || []).map((item, i) => (
+                            <div key={item.id || i} style={{ padding: "8px 10px", background: "#f8fafc", borderRadius: "6px", fontSize: "0.85rem" }}>
+                                {tab === "owners" ? `${item.user?.name || item.name || "User"} (${item.user?.email || item.email || "—"}) — ${item.role || "OWNER"}` :
+                                 tab === "topics" ? (item.topic || JSON.stringify(item)) :
+                                 `${item.eventType || item.status || tab.toUpperCase()}: ${item.message || ""} (${fmt(item.created || item.createdAt)})`}
+                            </div>
+                        ))}
+                        {!(selected[tab] || []).length && <p style={{ color: "#64748b", margin: 0 }}>No {tab} records found for this device.</p>}
+                    </div>
                 </div>
             )}
         </div>

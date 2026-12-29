@@ -11,3 +11,6 @@ export const getIotOverview = (params = {}) => {
 
 export const getIotDeviceDetails = (uid) =>
     api.get("/iot?single=1&uid=" + encodeURIComponent(uid));
+
+export const getIotUserDetails = (userId) =>
+    api.get("/iot?userId=" + encodeURIComponent(userId));
