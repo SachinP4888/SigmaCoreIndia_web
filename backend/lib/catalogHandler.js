@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { connectDB } from './mongodb';
-import { Product, Download, nextId } from '@/models/Schemas';
+import { createWithId } from './createWithId';
+import { checkCatalog } from './validate';
+import { Product, Download } from '@/models/Schemas';
 import { currentAdmin, requireSuperAdmin, fail } from './auth';
 
 const models = { products: Product, downloads: Download };
@@ -30,6 +32,8 @@ export async function handleCatalogCollection(req, resource) {
   if (req.method === 'POST') {
     const body = await req.json().catch(() => null);
     if (!body) return fail('Invalid data.');
+    const problem = checkCatalog(body);
+    if (problem) return fail(problem);
     delete body.id; delete body._pendingImages; delete body._pendingDocuments; delete body._pendingFile;
 
     const nameField = nameFields[resource];
@@ -42,8 +46,7 @@ export async function handleCatalogCollection(req, resource) {
     if (await Model.exists({ slug })) return fail('That slug is already used.', 409);
 
     const now = new Date().toISOString();
-    const id = await nextId(Model);
-    const created = await Model.create({ ...body, id, slug, createdAt: body.createdAt || now, updatedAt: now });
+    const created = await createWithId(Model, { ...body, slug, createdAt: body.createdAt || now, updatedAt: now });
     return NextResponse.json(cleanDoc(created.toObject()), { status: 201 });
   }
   return fail('Method not allowed.', 405);
@@ -76,6 +79,8 @@ export async function handleCatalogItem(req, resource, key) {
   if (req.method === 'PUT') {
     const body = await req.json().catch(() => null);
     if (!body) return fail('Invalid data.');
+    const problem = checkCatalog(body);
+    if (problem) return fail(problem);
     delete body.id; delete body._id; delete body._pendingImages; delete body._pendingDocuments; delete body._pendingFile;
 
     const merged = { ...cleanDoc(existing), ...body };

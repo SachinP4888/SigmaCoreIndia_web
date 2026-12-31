@@ -12,6 +12,7 @@ if (fs.existsSync(envPath)) {
 }
 
 async function run() {
+  if (!process.env.ADMIN_PASSWORD) throw new Error('Set ADMIN_PASSWORD in backend/.env.local first.');
   await mongoose.connect(process.env.MONGODB_URI);
   const db = mongoose.connection.db;
 
@@ -19,8 +20,11 @@ async function run() {
   const products = JSON.parse(fs.readFileSync(path.join(seedDir, 'products.json'), 'utf8'));
   const technology = JSON.parse(fs.readFileSync(path.join(seedDir, 'technology.json'), 'utf8'));
 
-  await db.collection('products').deleteMany({});
-  if (Array.isArray(products) && products.length) {
+  // Existing data is kept. Use "npm run seed -- --reset" only on a test database.
+  const reset = process.argv.includes('--reset');
+  if (reset) await db.collection('products').deleteMany({});
+  const empty = (await db.collection('products').countDocuments()) === 0;
+  if (empty && Array.isArray(products) && products.length) {
     const docs = products.map((p, idx) => ({
       ...p,
       id: p.id || idx + 1,
@@ -31,15 +35,17 @@ async function run() {
     console.log('Seeded ' + docs.length + ' products.');
   }
 
-  await db.collection('contents').updateOne(
-    { key: 'technology' },
-    { $set: { key: 'technology', data: technology } },
-    { upsert: true }
-  );
-  console.log('Seeded technology content.');
+  if (reset || !(await db.collection('contents').findOne({ key: 'technology' }))) {
+    await db.collection('contents').updateOne(
+      { key: 'technology' },
+      { $set: { key: 'technology', data: technology } },
+      { upsert: true }
+    );
+    console.log('Seeded technology content.');
+  }
 
   const email = (process.env.ADMIN_EMAIL || 'admin@sigmacore.in').toLowerCase();
-  const hash = await bcrypt.hash(process.env.ADMIN_PASSWORD || 'Sc-Pk9clRQIjre3dQ', 10);
+  const hash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
   await db.collection('admins').updateOne(
     { email },
     { $set: { email, password: hash } },

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { connectDB } from '@/lib/mongodb';
 import { Enquiry } from '@/models/Schemas';
-import { currentAdmin, fail } from '@/lib/auth';
+import { currentAdmin, requireSuperAdmin, fail } from '@/lib/auth';
 
 export async function PATCH(req, { params }) {
   const admin = await currentAdmin();
@@ -16,8 +16,8 @@ export async function PATCH(req, { params }) {
 }
 
 export async function DELETE(req, { params }) {
-  const admin = await currentAdmin();
-  if (!admin) return fail('Please sign in.', 401);
+  const { error } = await requireSuperAdmin();
+  if (error) return error;
   await connectDB();
   const { key } = await params;
   await Enquiry.deleteOne({ id: Number(key) });

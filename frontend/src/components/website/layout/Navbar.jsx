@@ -17,6 +17,13 @@ function Navbar() {
 
     useEffect(() => setOpen(false), [pathname]);
 
+    // Close the mobile menu with the Escape key
+    useEffect(() => {
+        const onKey = (e) => e.key === "Escape" && setOpen(false);
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, []);
+
     return (
         <header className={`nav ${scrolled || open ? "solid" : ""}`}>
             <div className="wrap nav-row">
@@ -27,6 +34,7 @@ function Navbar() {
                     {menu.map(([label, path]) => (
                         <NavLink key={path} to={path} end={path === "/"}>{label}</NavLink>
                     ))}
+                    <Link to="/contact" className="menu-quote">Get a quote</Link>
                 </nav>
                 <Link to="/contact" className="button primary nav-cta">Get a quote <ArrowRight size={16} /></Link>
                 <button type="button" className="nav-toggle" aria-expanded={open} aria-label="Menu" onClick={() => setOpen(!open)}>

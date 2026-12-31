@@ -1,6 +1,6 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import WebsiteLayout from "../layouts/WebsiteLayout";
-import AdminLayout from "../layouts/AdminLayout";
 import Home from "../pages/website/Home";
 import Legal from "../pages/website/Legal";
 import About from "../pages/website/About";
@@ -12,29 +12,34 @@ import Downloads from "../pages/website/Downloads";
 import Support from "../pages/website/Support";
 import Contact from "../pages/website/Contact";
 import NotFound from "../pages/website/NotFound";
-import Login from "../pages/admin/login/Login";
-import ForgotPassword from "../pages/admin/login/ForgotPassword";
-import Dashboard from "../pages/admin/dashboard/Dashboard";
-import Products from "../pages/admin/products/Products";
-import AddProduct from "../pages/admin/products/AddProduct";
-import EditProduct from "../pages/admin/products/EditProduct";
-import ProductDetails from "../pages/admin/products/ProductDetails";
-import AdminDownloads from "../pages/admin/downloads/Downloads";
-import AddDownload from "../pages/admin/downloads/AddDownload";
-import EditDownload from "../pages/admin/downloads/EditDownload";
-import AdminTechnology from "../pages/admin/technology/Technology";
 import ProtectedRoute from "./ProtectedRoute";
-import Enquiries from "../pages/admin/enquiries/Enquiries";
-import Admins from "../pages/admin/admins/Admins";
-import Devices from "../pages/admin/iot/Devices";
-import Users from "../pages/admin/iot/Users";
-import Settings from "../pages/admin/settings/Settings";
+import Loading from "../components/common/Loading";
 import ScrollToTop from "./ScrollToTop";
+
+// Admin screens are downloaded only when someone opens them
+const AdminLayout = lazy(() => import("../layouts/AdminLayout"));
+const Login = lazy(() => import("../pages/admin/login/Login"));
+const ForgotPassword = lazy(() => import("../pages/admin/login/ForgotPassword"));
+const Dashboard = lazy(() => import("../pages/admin/dashboard/Dashboard"));
+const Products = lazy(() => import("../pages/admin/products/Products"));
+const AddProduct = lazy(() => import("../pages/admin/products/AddProduct"));
+const EditProduct = lazy(() => import("../pages/admin/products/EditProduct"));
+const ProductDetails = lazy(() => import("../pages/admin/products/ProductDetails"));
+const AdminDownloads = lazy(() => import("../pages/admin/downloads/Downloads"));
+const AddDownload = lazy(() => import("../pages/admin/downloads/AddDownload"));
+const EditDownload = lazy(() => import("../pages/admin/downloads/EditDownload"));
+const AdminTechnology = lazy(() => import("../pages/admin/technology/Technology"));
+const Enquiries = lazy(() => import("../pages/admin/enquiries/Enquiries"));
+const Admins = lazy(() => import("../pages/admin/admins/Admins"));
+const Devices = lazy(() => import("../pages/admin/iot/Devices"));
+const Users = lazy(() => import("../pages/admin/iot/Users"));
+const Settings = lazy(() => import("../pages/admin/settings/Settings"));
 
 const AppRoutes = () => {
     return (
         <>
             <ScrollToTop />
+            <Suspense fallback={<Loading />}>
             <Routes>
                 <Route path="/" element={<WebsiteLayout />}>
                     <Route index element={<Home />} />
@@ -75,6 +80,7 @@ const AppRoutes = () => {
 
                 <Route path="*" element={<NotFound />} />
             </Routes>
+            </Suspense>
         </>
     );
 };

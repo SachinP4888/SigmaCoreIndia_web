@@ -30,7 +30,10 @@ function ProductDetails() {
 
     return (
         <>
-            <Seo title={product.name} description={product.shortDescription || product.name} />
+            <Seo
+                title={product.seo?.title || product.name}
+                description={product.seo?.description || product.shortDescription || product.name}
+            />
             <section className="product-top">
                 <div className="wrap split">
                     <div>

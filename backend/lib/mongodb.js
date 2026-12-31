@@ -7,9 +7,9 @@ let cached = global.mongoose || (global.mongoose = { conn: null, promise: null, 
 
 async function autoSeed(db) {
   const adminCount = await db.collection('admins').countDocuments();
-  if (adminCount === 0) {
+  if (adminCount === 0 && process.env.ADMIN_PASSWORD) {
     const email = (process.env.ADMIN_EMAIL || 'admin@sigmacore.in').toLowerCase();
-    const hash = await bcrypt.hash(process.env.ADMIN_PASSWORD || 'Sc-Pk9clRQIjre3dQ', 10);
+    const hash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
     await db.collection('admins').insertOne({ email, password: hash });
   }
 
@@ -39,7 +39,10 @@ export async function connectDB() {
   if (!cached.promise) {
     cached.promise = (async () => {
       let uri = process.env.MONGODB_URI;
-      if (!uri || uri.includes('127.0.0.1') || uri.includes('localhost')) {
+      const production = process.env.NODE_ENV === 'production';
+      if (production && !uri) throw new Error('MONGODB_URI is not set.');
+      // The temporary local database is for development only
+      if (!production && (!uri || uri.includes('127.0.0.1') || uri.includes('localhost'))) {
         if (!cached.mongod) {
           const { MongoMemoryServer } = await import('mongodb-memory-server');
           const dbPath = path.resolve(process.cwd(), '.mongo-data');

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Wifi } from "lucide-react";
 
-import SmartHouse from "../../components/website/home/SmartHouse";
+import HomeDemo from "../../components/website/home/HomeDemo";
 import ProductCard from "../../components/website/ui/ProductCard";
 import Reveal from "../../components/website/ui/Reveal";
 import Icon from "../../components/website/ui/Icon";
@@ -22,6 +22,7 @@ function Home() {
             />
 
             <section className="hero hero-upgraded">
+                <div className="hero-grid-bg" aria-hidden="true" />
                 <div className="hero-glow hero-glow-left" aria-hidden="true" />
                 <div className="hero-glow hero-glow-right" aria-hidden="true" />
 
@@ -29,18 +30,19 @@ function Home() {
                     <div className="hero-content">
                         <div className="hero-badge-row">
                             <span className="eyebrow">
-                                <span className="pulse-dot" /> Engineered &amp; Manufactured in India
+                                <span className="pulse-dot" /> Make in India Hardware
                             </span>
-                            <span className="hero-pill">Retrofit Ready • Zero Rewiring</span>
+                            <span className="hero-pill">Zero Rewiring • Retrofit</span>
                         </div>
 
                         <h1>
-                            Upgrade to a Smarter Home, <em>Effortlessly.</em>
+                            Intelligent Homes,
+                            <em>Built for India.</em>
                         </h1>
 
                         <p className="lead">
-                            From feather-touch glass switchboards to automated water-level controllers and intelligent lighting—SigmaCore builds reliable, Indian-made automation you control by{" "}
-                            <strong>touch, smartphone, or voice</strong>.
+                            Upgrade your existing switchboards to capacitive tempered-glass touch panels, automated water-level controllers, and smart lighting—controlled by{" "}
+                            <strong>touch, mobile app, or voice</strong>.
                         </p>
 
                         <div className="actions">
@@ -48,19 +50,19 @@ function Home() {
                                 Explore Smart Range <ArrowRight size={18} />
                             </Link>
                             <Link to="/contact" className="button glass hero-cta-secondary">
-                                Request Free Consultation
+                                Book Free Consultation
                             </Link>
                         </div>
 
                         <ul className="ticks">
                             {[
-                                "Dual Wi-Fi + Bluetooth Control",
+                                "Dual Wi-Fi + Bluetooth Mesh",
                                 "Works with Alexa & Google Home",
-                                "iOS, Android & Feather-Touch",
+                                "Fits Standard Indian Modular Boxes",
                             ].map((t) => (
                                 <li key={t}>
                                     <span className="tick-icon">
-                                        <Check size={14} />
+                                        <Check size={13} />
                                     </span>
                                     {t}
                                 </li>
@@ -69,25 +71,57 @@ function Home() {
 
                         <div className="hero-metrics">
                             <div className="metric-item">
-                                <strong>100%</strong>
-                                <span>In-House R&amp;D</span>
-                            </div>
-                            <div className="metric-divider" />
-                            <div className="metric-item">
                                 <strong>&lt; 30 Min</strong>
                                 <span>Retrofit Install</span>
                             </div>
                             <div className="metric-divider" />
                             <div className="metric-item">
+                                <strong>100%</strong>
+                                <span>In-House R&amp;D</span>
+                            </div>
+                            <div className="metric-divider" />
+                            <div className="metric-item">
                                 <strong>24/7</strong>
-                                <span>App &amp; Voice Sync</span>
+                                <span>Offline + Cloud Sync</span>
                             </div>
                         </div>
                     </div>
 
                     <div className="hero-visual-stage">
-                        <div className="hero-visual-card">
-                            <SmartHouse />
+                        <div className="hero-stage-header">
+                            <div className="stage-status">
+                                <span className="status-dot" />
+                                <span>Interactive Live Demo — Try the Switches</span>
+                            </div>
+                            <span className="stage-tag">
+                                <Wifi size={14} /> Connected
+                            </span>
+                        </div>
+
+                        <HomeDemo />
+
+                        <div className="hero-hardware-dock">
+                            <Link to="/products" className="dock-item">
+                                <img src="/images/products/8-module.svg" alt="8-Module Smart Touch Switch" />
+                                <div>
+                                    <strong>Touch Switchboards</strong>
+                                    <span>2M to 12M Glass Panels</span>
+                                </div>
+                            </Link>
+                            <Link to="/products" className="dock-item">
+                                <img src="/images/products/water-level-indicator.svg" alt="Water Level Controller" />
+                                <div>
+                                    <strong>Water Automation</strong>
+                                    <span>Auto Pump &amp; Tank Guard</span>
+                                </div>
+                            </Link>
+                            <Link to="/products" className="dock-item">
+                                <img src="/images/products/smart-bulb.svg" alt="Smart RGBCW Bulb" />
+                                <div>
+                                    <strong>Smart Lighting</strong>
+                                    <span>16M Colors &amp; Schedules</span>
+                                </div>
+                            </Link>
                         </div>
                     </div>
                 </div>

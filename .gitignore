@@ -5,3 +5,9 @@ dist/
 .env.local
 .mongo-data/
 .DS_Store
+
+# data
+/backups/
+backend/backups/
+/uploads/
+backend/uploads/

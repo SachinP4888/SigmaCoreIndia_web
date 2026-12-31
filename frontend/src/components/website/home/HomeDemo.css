@@ -1,0 +1,25 @@
+/* Live demo: uses the same colours as your theme */
+.demo-roof { height: 46px; background: #2563eb; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.demo-rooms { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: #334155; border-radius: 0 0 14px 14px; }
+.demo-room { display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 12px; min-height: 96px; padding: 10px; border-radius: 10px; background: #0f1829; color: #fff; transition: background .4s; }
+.demo-room.lit { background: #3b3320; }
+.demo-room small { width: 100%; text-align: center; font-size: 12px; font-weight: 700; color: #94a3b8; }
+.demo-room.lit small { color: #fde68a; }
+.demo-room b { font-size: 13px; }
+.demo-item { display: flex; color: #475569; transition: color .3s, filter .3s; }
+.demo-item.on { color: #67e8f9; filter: drop-shadow(0 0 8px currentColor); }
+.demo-light.on, .demo-porch.on, .demo-geyser.on { color: #fbbf24; }
+.demo-fan.on svg { animation: demo-spin .8s linear infinite; }
+.demo-music.on svg { animation: demo-beat .7s ease-in-out infinite alternate; }
+.demo-tank { display: flex; align-items: flex-end; width: 18px; height: 34px; border: 2px solid #94a3b8; border-radius: 5px; overflow: hidden; }
+.demo-tank span { width: 100%; background: #38bdf8; transition: height .25s linear; }
+
+.house-controls.demo-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.house-controls.demo-controls button { flex-direction: column; padding: 10px 2px; font-size: 12px; cursor: pointer; }
+.house-controls.demo-controls .all-off { grid-column: 1 / -1; flex-direction: row; padding: 13px; font-size: 14px; background: #2563eb; }
+.house-controls.demo-controls .all-off.restore { background: #059669; }
+.demo-controls button:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+
+@keyframes demo-spin { to { transform: rotate(360deg); } }
+@keyframes demo-beat { to { transform: scale(1.2); } }
+@media (prefers-reduced-motion: reduce) { .demo * { animation: none !important; transition: none !important; } }

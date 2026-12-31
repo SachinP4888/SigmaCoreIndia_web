@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
 import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
+import { limited } from '@/lib/rateLimit';
 import { Admin, Session, ResetToken } from '@/models/Schemas';
 import { COOKIE_NAME, currentAdmin, createSessionResponse, ensureDefaultAdmin, fail } from '@/lib/auth';
 
@@ -20,6 +21,7 @@ export async function POST(req, { params }) {
   await ensureDefaultAdmin();
 
   if (action === 'login') {
+    if (limited(req, 'login', 10)) return fail('Too many attempts. Try again in 15 minutes.', 429);
     const body = await req.json().catch(() => null);
     if (!body) return fail('Invalid data.');
 const email = String(body.email || '').trim().toLowerCase();
@@ -57,21 +59,21 @@ await Session.deleteMany({ adminId: admin._id });
 return createSessionResponse(admin._id, { ok: true });
 }
 if (action === 'forgot') {
+if (limited(req, 'forgot', 5)) return fail('Too many attempts. Try again in 15 minutes.', 429);
 const body = await req.json().catch(() => null);
 const email = String(body?.email || '').trim().toLowerCase();
 const admin = await Admin.findOne({ email });
-if (!admin) return fail('No admin account found with that email.', 404);
+if (admin) {
 const rawToken = crypto.randomBytes(24).toString('hex');
 const tokenHash = crypto.createHash('sha256').update(rawToken).digest('hex');
 const expiresAt = new Date(Date.now() + 15 * 60 * 1000); // 15 mins
 await ResetToken.deleteMany({ adminId: admin._id });
 await ResetToken.create({ tokenHash, adminId: admin._id, expiresAt });
+// The code is only written to the server log. It is never sent to the browser.
 console.log("\n[PASSWORD RESET] Email: " + email + " | Token: " + rawToken + "\n");
-return NextResponse.json({
-ok: true,
-message: 'Reset token generated (valid for 15 minutes).',
-resetToken: rawToken, // Returned so you can test immediately in local dev
-});
+}
+// Same answer either way, so nobody can find out which emails are admins
+return NextResponse.json({ ok: true, message: 'If this is an admin email, a reset code was created. Get it from the server log.' });
 }
 if (action === 'reset') {
 const body = await req.json().catch(() => null);

@@ -16,8 +16,12 @@ export async function ensureDefaultAdmin() {
   await connectDB();
   const count = await Admin.countDocuments();
   if (count === 0) {
+    if (!process.env.ADMIN_PASSWORD) {
+      console.warn('No admin created: set ADMIN_EMAIL and ADMIN_PASSWORD.');
+      return;
+    }
     const email = (process.env.ADMIN_EMAIL || 'admin@sigmacore.in').toLowerCase();
-    const hash = await bcrypt.hash(process.env.ADMIN_PASSWORD || 'Sc-Pk9clRQIjre3dQ', 10);
+    const hash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
     await Admin.create({ name: 'Super Admin', email, password: hash, role: 'super_admin' });
   } else {
     // Ensure at least one super_admin exists

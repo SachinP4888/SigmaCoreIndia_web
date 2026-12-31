@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { connectDB } from '@/lib/mongodb';
 import { Content } from '@/models/Schemas';
-import { currentAdmin, fail } from '@/lib/auth';
+import { requireSuperAdmin, fail } from '@/lib/auth';
 
 export async function GET() {
   await connectDB();
@@ -10,8 +10,8 @@ export async function GET() {
 }
 
 export async function PUT(req) {
-  const admin = await currentAdmin();
-  if (!admin) return fail('Please sign in.', 401);
+  const { error } = await requireSuperAdmin();
+  if (error) return error;
   await connectDB();
   const body = await req.json().catch(() => null);
   if (!body) return fail('Invalid data.');

@@ -35,3 +35,7 @@
     .footer-grid { grid-template-columns: 1fr 1fr; }
     .footer-grid > div:first-child, .footer-grid > div:last-child { grid-column: 1 / -1; }
 }
+.skip-link { position: fixed; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: #fff; font-weight: 700; }
+.skip-link:focus { top: 12px; }
+.menu-quote { display: none; }
+@media (max-width: 620px) { .nav nav a.menu-quote { display: block; margin-top: 8px; text-align: center; background: var(--secondary); color: #fff; } }

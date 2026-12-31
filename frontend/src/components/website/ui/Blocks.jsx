@@ -12,6 +12,8 @@ export function Seo({ title, description }) {
         <Helmet>
             <title>{`${title} | ${WEBSITE_NAME}`}</title>
             <meta name="description" content={description} />
+            <meta property="og:title" content={`${title} | ${WEBSITE_NAME}`} />
+            <meta property="og:description" content={description} />
         </Helmet>
     );
 }

@@ -5,8 +5,9 @@ import Footer from "../components/website/layout/Footer";
 
 const WebsiteLayout = () => (
     <>
+        <a className="skip-link" href="#content">Skip to content</a>
         <Navbar />
-        <main>
+        <main id="content">
             <Outlet />
         </main>
         <Footer />

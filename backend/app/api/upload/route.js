@@ -3,8 +3,9 @@ import path from 'path';
 import crypto from 'crypto';
 import { NextResponse } from 'next/server';
 import { currentAdmin, fail } from '@/lib/auth';
+import { UPLOAD_DIR } from '@/lib/uploads';
 
-const ALLOWED = new Set(['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg', 'pdf', 'doc', 'docx', 'xls', 'xlsx']);
+const ALLOWED = new Set(['jpg', 'jpeg', 'png', 'webp', 'gif', 'pdf', 'doc', 'docx', 'xls', 'xlsx']);
 
 export async function POST(req) {
   const admin = await currentAdmin();
@@ -18,7 +19,7 @@ export async function POST(req) {
   const ext = path.extname(file.name).slice(1).toLowerCase();
   if (!ALLOWED.has(ext)) return fail('This file type is not allowed.');
 
-  const uploadDir = path.resolve(process.cwd(), '../frontend/public/uploads');
+  const uploadDir = UPLOAD_DIR;
   await fs.mkdir(uploadDir, { recursive: true });
 
   const filename = `${crypto.randomBytes(16).toString('hex')}.${ext}`;

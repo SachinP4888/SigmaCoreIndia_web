@@ -23,7 +23,6 @@ function ForgotPassword() {
         try {
             const res = await forgotPassword(email);
             setMessage(res.message || "Reset code generated.");
-            if (res.resetToken) setToken(res.resetToken);
             setStep(2);
         } catch (err) {
             setError(err.message);
@@ -66,6 +65,8 @@ function ForgotPassword() {
                                 : "Enter your reset token and choose a new password."}
                         </p>
                     </div>
+
+                    {step === 2 && !error && message && <p className="form-note">{message}</p>}
 
                     {step === 1 ? (
                         <form className="admin-login-form" onSubmit={handleRequestToken}>
