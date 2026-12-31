@@ -1,17 +1,27 @@
+const API_BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+
+export const assetUrl = (path) => {
+    if (!path) return "";
+    if (/^https?:\/\//i.test(path)) return path;
+    return `${API_BASE}${path.startsWith("/") ? path : `/${path}`}`;
+};
+
 // All talk with the backend goes through here.
 async function request(url, method = "GET", body) {
     const isForm = body instanceof FormData;
-    const res = await fetch(`/api${url}`, {
+    const res = await fetch(`${API_BASE}/api${url}`, {
         method,
+        credentials: "include",
         headers: body && !isForm ? { "Content-Type": "application/json" } : undefined,
         body: body && !isForm ? JSON.stringify(body) : body,
     });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
+    const isJson = (res.headers.get("content-type") || "").includes("application/json");
+    const data = isJson ? await res.json().catch(() => ({})) : {};
+    if (!res.ok || !isJson) {
         if (res.status === 401 && !url.startsWith("/auth") && window.location.pathname.startsWith("/admin")) {
             window.location.assign("/admin/login");
         }
-        throw Object.assign(new Error(data.error || "The server is not reachable."), { status: res.status });
+        throw Object.assign(new Error(data.error || "The server is not reachable."), { status: res.status || 503 });
     }
     return data;
 }
