@@ -67,7 +67,7 @@ export async function createSessionResponse(adminId, payload) {
   const res = NextResponse.json(payload);
   res.cookies.set(COOKIE_NAME, token, {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
     path: '/',
     expires: expiresAt,
     secure: process.env.NODE_ENV === 'production',
