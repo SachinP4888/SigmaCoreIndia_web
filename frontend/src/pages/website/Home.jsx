@@ -100,7 +100,7 @@ function Home() {
 
                         <HomeDemo />
 
-                        <div className="hero-hardware-dock">
+                        {/* <div className="hero-hardware-dock">
                             <Link to="/products" className="dock-item">
                                 <img src="/images/products/8-module.svg" alt="8-Module Smart Touch Switch" />
                                 <div>
@@ -122,7 +122,7 @@ function Home() {
                                     <span>16M Colors &amp; Schedules</span>
                                 </div>
                             </Link>
-                        </div>
+                        </div> */}
                     </div>
                 </div>
             </section>

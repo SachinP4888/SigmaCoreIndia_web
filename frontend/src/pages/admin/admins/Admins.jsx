@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { getAdmins, createAdmin, deleteAdmin } from "../../../services/authService";
 import { useAdmin } from "../../../context/AdminContext";
-import { UserPlus, Trash2, Shield, ShieldAlert } from "lucide-react";
+import { Eye, EyeOff, UserPlus, Trash2, Shield, ShieldAlert } from "lucide-react";
 
 function Admins() {
+    const [showPwd_0, setShowPwd_0] = useState(false);
     const currentUser = useAdmin();
     const isSuperAdmin = currentUser?.role === "super_admin";
 
@@ -99,7 +100,7 @@ function Admins() {
                     </div>
                     <div className="form-group" style={{ margin: 0 }}>
                         <label>Password (min 8 chars)</label>
-                        <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Create password" minLength={8} required />
+                        <div style={{ position: "relative", display: "flex", alignItems: "center", width: "100%" }}><input value={password} onChange={(e) = type={showPwd_0 ? "text" : "password"} style={{ width: "100%", paddingRight: "42px" }} /><button type="button" onClick={() => setShowPwd_0((v) => !v)} aria-label={showPwd_0 ? "Hide password" : "Show password"} style={{ position: "absolute", right: "10px", background: "none", border: "none", padding: "4px", display: "inline-flex", alignItems: "center", color: "inherit", opacity: 0.75, cursor: "pointer" }}>{showPwd_0 ? <EyeOff size={18} /> : <Eye size={18} />}</button></div> setPassword(e.target.value)} placeholder="Create password" minLength={8} required />
                     </div>
                     <div className="form-group" style={{ margin: 0 }}>
                         <label>Role</label>

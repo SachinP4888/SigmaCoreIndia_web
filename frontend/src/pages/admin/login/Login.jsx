@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { login } from "../../../services/authService";
-import { ShieldCheck } from "lucide-react";
+import { Eye, EyeOff, ShieldCheck } from "lucide-react";
 
 import "../../../styles/admin/login.css";
 
 function Login() {
+    const [showPwd_0, setShowPwd_0] = useState(false);
     const navigate = useNavigate();
     const [error, setError] = useState("");
     const [busy, setBusy] = useState(false);
@@ -54,13 +55,7 @@ function Login() {
 
                         <div className="form-group">
                             <label>Password</label>
-                            <input
-                                type="password"
-                                name="password"
-                                autoComplete="current-password"
-                                placeholder="Enter your password"
-                                required
-                            />
+                            <div style={{ position: "relative", display: "flex", alignItems: "center", width: "100%" }}><input name="password" autoComplete="current-password" placeholder="Enter your password" required type={showPwd_0 ? "text" : "password"} style={{ width: "100%", paddingRight: "42px" }} /><button type="button" onClick={() => setShowPwd_0((v) => !v)} aria-label={showPwd_0 ? "Hide password" : "Show password"} style={{ position: "absolute", right: "10px", background: "none", border: "none", padding: "4px", display: "inline-flex", alignItems: "center", color: "inherit", opacity: 0.75, cursor: "pointer" }}>{showPwd_0 ? <EyeOff size={18} /> : <Eye size={18} />}</button></div>
                         </div>
 
                         <div style={{ textAlign: "right", marginBottom: "14px" }}>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 
 import { useCompany, useSetCompany } from "../../../context/CompanyContext";
 import { api } from "../../../services/api";
@@ -9,6 +10,43 @@ const fields = {
     address: "Address", workingHours: "Working hours", facebook: "Facebook link", instagram: "Instagram link",
     linkedin: "LinkedIn link", youtube: "YouTube link",
 };
+
+function PasswordField({ label, name, minLength, autoComplete, visible, onToggle }) {
+    return (
+        <label>
+            {label}
+            <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
+                <input
+                    name={name}
+                    type={visible ? "text" : "password"}
+                    required
+                    minLength={minLength}
+                    autoComplete={autoComplete}
+                    style={{ width: "100%", paddingRight: "42px" }}
+                />
+                <button
+                    type="button"
+                    onClick={onToggle}
+                    aria-label={visible ? `Hide ${label.toLowerCase()}` : `Show ${label.toLowerCase()}`}
+                    style={{
+                        position: "absolute",
+                        right: "10px",
+                        background: "none",
+                        border: "none",
+                        padding: "4px",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        color: "inherit",
+                        opacity: 0.7,
+                        cursor: "pointer",
+                    }}
+                >
+                    {visible ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+            </div>
+        </label>
+    );
+}
 
 function SettingsForm({ title, button, onSubmit, children }) {
     const [note, setNote] = useState({ text: "", ok: true });
@@ -37,6 +75,8 @@ function SettingsForm({ title, button, onSubmit, children }) {
 function Settings() {
     const company = useCompany();
     const setCompany = useSetCompany();
+    const [showCurrent, setShowCurrent] = useState(false);
+    const [showNext, setShowNext] = useState(false);
 
     return (
         <section className="admin-enquiries">
@@ -62,10 +102,25 @@ function Settings() {
                 onSubmit={async (data, form) => {
                     await api.post("/auth/password", data);
                     form.reset();
+                    setShowCurrent(false);
+                    setShowNext(false);
                 }}
             >
-                <label>Current password<input name="current" type="password" required autoComplete="current-password" /></label>
-                <label>New password (10+ characters)<input name="password" type="password" required minLength={10} autoComplete="new-password" /></label>
+                <PasswordField
+                    label="Current password"
+                    name="current"
+                    autoComplete="current-password"
+                    visible={showCurrent}
+                    onToggle={() => setShowCurrent((v) => !v)}
+                />
+                <PasswordField
+                    label="New password (10+ characters)"
+                    name="password"
+                    minLength={10}
+                    autoComplete="new-password"
+                    visible={showNext}
+                    onToggle={() => setShowNext((v) => !v)}
+                />
             </SettingsForm>
         </section>
     );
