@@ -3,18 +3,8 @@ import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { logout } from "../../../services/authService";
 import { useAdmin } from "../../../context/AdminContext";
 import {
-    LayoutDashboard,
-    Package,
-    Download,
-    Cpu,
-    MessageSquare,
-    LogOut,
-    Settings,
-    Users,
-    Radio,
-    FileText,
-    UserCheck,
-    ChevronDown
+    LayoutDashboard, Package, Download, Cpu, MessageSquare,
+    LogOut, Settings, Users, Radio, UserCheck, ChevronDown
 } from "lucide-react";
 
 function AdminSidebar() {
@@ -24,13 +14,7 @@ function AdminSidebar() {
     const navigate = useNavigate();
 
     const groups = [
-        {
-            id: "overview",
-            label: "Overview",
-            items: [
-                { title: "Dashboard", path: "/admin/dashboard", icon: <LayoutDashboard size={17} /> }
-            ]
-        },
+        { id: "overview", label: "Overview", items: [{ title: "Dashboard", path: "/admin/dashboard", icon: <LayoutDashboard size={17} /> }] },
         {
             id: "website",
             label: "Website Content",
@@ -45,9 +29,8 @@ function AdminSidebar() {
             id: "iot",
             label: "IoT & Technical",
             items: [
-                { title: "IoT Devices", path: "/admin/devices", icon: <Radio size={17} /> },
-                { title: "Device Logs", path: "/admin/logs", icon: <FileText size={17} /> },
-                { title: "App Users", path: "/admin/users", icon: <UserCheck size={17} /> }
+                { title: "IoT Devices & Logs", path: "/admin/devices", icon: <Radio size={17} /> },
+                { title: "App Customers", path: "/admin/users", icon: <UserCheck size={17} /> }
             ]
         },
         {
@@ -60,25 +43,12 @@ function AdminSidebar() {
         }
     ];
 
-    const [openGroups, setOpenGroups] = useState({
-        overview: true,
-        website: true,
-        iot: true,
-        administration: true
-    });
+    const [openGroups, setOpenGroups] = useState({ overview: true, website: true, iot: true, administration: true });
 
     useEffect(() => {
-        const activeGroup = groups.find((g) =>
-            g.items.some((item) => location.pathname.startsWith(item.path))
-        );
-        if (activeGroup && !openGroups[activeGroup.id]) {
-            setOpenGroups((prev) => ({ ...prev, [activeGroup.id]: true }));
-        }
+        const active = groups.find((g) => g.items.some((i) => location.pathname.startsWith(i.path)));
+        if (active && !openGroups[active.id]) setOpenGroups((p) => ({ ...p, [active.id]: true }));
     }, [location.pathname]);
-
-    const toggleGroup = (id) => {
-        setOpenGroups((prev) => ({ ...prev, [id]: !prev[id] }));
-    };
 
     const handleLogout = async () => {
         await logout().catch(() => {});
@@ -92,38 +62,19 @@ function AdminSidebar() {
                     <img src="/logo/logo.png" alt="SigmaCore India" />
                 </NavLink>
             </div>
-
             <nav className="sidebar-navigation">
                 {groups.map((group) => {
                     const isOpen = !!openGroups[group.id];
                     return (
                         <div key={group.id} className="sidebar-group">
-                            <button
-                                type="button"
-                                className="sidebar-group-toggle"
-                                onClick={() => toggleGroup(group.id)}
-                                aria-expanded={isOpen}
-                            >
+                            <button type="button" className="sidebar-group-toggle" onClick={() => setOpenGroups((p) => ({ ...p, [group.id]: !p[group.id] }))} aria-expanded={isOpen}>
                                 <span>{group.label}</span>
-                                <ChevronDown
-                                    size={14}
-                                    style={{
-                                        transform: isOpen ? "rotate(0deg)" : "rotate(-90deg)",
-                                        transition: "transform 0.2s ease"
-                                    }}
-                                />
+                                <ChevronDown size={14} style={{ transform: isOpen ? "rotate(0deg)" : "rotate(-90deg)", transition: "transform 0.2s ease" }} />
                             </button>
-
                             {isOpen && (
                                 <div className="sidebar-sublist">
                                     {group.items.map((item) => (
-                                        <NavLink
-                                            key={item.path}
-                                            to={item.path}
-                                            className={({ isActive }) =>
-                                                isActive ? "sidebar-link active" : "sidebar-link"
-                                            }
-                                        >
+                                        <NavLink key={item.path} to={item.path} className={({ isActive }) => (isActive ? "sidebar-link active" : "sidebar-link")}>
                                             <span className="sidebar-icon">{item.icon}</span>
                                             <span className="sidebar-text">{item.title}</span>
                                         </NavLink>
@@ -134,12 +85,8 @@ function AdminSidebar() {
                     );
                 })}
             </nav>
-
             <div className="sidebar-footer">
-                <button type="button" className="sidebar-logout" onClick={handleLogout}>
-                    <LogOut size={17} />
-                    <span>Logout</span>
-                </button>
+                <button type="button" className="sidebar-logout" onClick={handleLogout}><LogOut size={17} /><span>Logout</span></button>
             </div>
         </aside>
     );

@@ -149,3 +149,279 @@
     background: rgba(255, 255, 255, 0.08);
     border-color: rgba(251, 191, 36, 0.45);
 }
+
+
+
+
+
+
+
+
+
+
+
+/* Upgraded Hero Layout & Visual Stage (SigmaCore Palette) */
+.hero-upgraded {
+    position: relative;
+    overflow: hidden;
+    padding: 132px 0 84px;
+    background: radial-gradient(circle at 85% 10%, rgba(37, 99, 235, 0.35), transparent 45%),
+        radial-gradient(circle at 5% 100%, rgba(6, 182, 212, 0.25), transparent 40%),
+        var(--primary);
+}
+
+.hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at 70% 40%, #000 25%, transparent 75%);
+    pointer-events: none;
+}
+
+.hero-glow {
+    position: absolute;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.hero-glow-left {
+    top: -120px;
+    left: -120px;
+    background: var(--secondary);
+}
+
+.hero-glow-right {
+    bottom: -140px;
+    right: -80px;
+    background: var(--accent);
+}
+
+.hero-upgraded .hero-grid {
+    position: relative;
+    z-index: 1;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 44px;
+}
+
+.hero-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.hero-badge-row .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+}
+
+.hero-pill {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(103, 232, 249, 0.12);
+    border: 1px solid rgba(103, 232, 249, 0.3);
+    color: #67e8f9;
+}
+
+.hero-upgraded h1 {
+    font-size: clamp(38px, 5.2vw, 64px);
+    margin: 18px 0 18px;
+}
+
+.hero-upgraded .lead strong {
+    color: #fff;
+}
+
+.tick-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(103, 232, 249, 0.15);
+    color: #67e8f9;
+    flex: none;
+}
+
+.hero-metrics {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 34px;
+    padding: 18px 24px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(10px);
+}
+
+.metric-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.metric-item strong {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+}
+
+.metric-item span {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+.metric-divider {
+    width: 1px;
+    height: 34px;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+/* Right Stage + Hardware Dock */
+.hero-visual-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 30px;
+    background: rgba(23, 33, 54, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: var(--shadow-lg);
+}
+
+.hero-stage-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #cbd5e1;
+}
+
+.stage-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--amber);
+}
+
+.stage-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    font-size: 11.5px;
+}
+
+.hero-visual-stage .house {
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: none;
+}
+
+.hero-hardware-dock {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.dock-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: var(--transition);
+}
+
+.dock-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(103, 232, 249, 0.45);
+    transform: translateY(-2px);
+}
+
+.dock-item img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    background: #fff;
+    padding: 4px;
+    border-radius: 10px;
+    flex: none;
+}
+
+.dock-item strong {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.25;
+}
+
+.dock-item span {
+    display: block;
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+@media (max-width: 980px) {
+    .hero-upgraded .hero-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 620px) {
+    .hero-metrics {
+        padding: 14px 16px;
+        gap: 10px;
+    }
+
+    .metric-item strong {
+        font-size: 18px;
+    }
+
+    .hero-hardware-dock {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+
+
+

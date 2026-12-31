@@ -17,16 +17,11 @@ export async function GET(req) {
   const { searchParams } = new URL(req.url);
   const uid = searchParams.get('uid') || '';
   const userId = searchParams.get('userId') || '';
-  const category = searchParams.get('category') || '';
-  const severity = searchParams.get('severity') || '';
-  const from = searchParams.get('from') || '';
-  const to = searchParams.get('to') || '';
   const page = searchParams.get('page') || '1';
-  const limit = Math.min(Number(searchParams.get('limit') || 50), 100).toString();
+  const limit = Math.min(Number(searchParams.get('limit') || 100), 100).toString();
   const bypass = searchParams.get('refresh') === '1';
 
   try {
-    // 1. Single device full diagnostics
     if (searchParams.get('single') === '1' && uid) {
       const enc = encodeURIComponent(uid);
       const [device, ownersRes, topicsRes, connRes, errRes, eventsRes] = await Promise.all([
@@ -47,7 +42,6 @@ export async function GET(req) {
       });
     }
 
-    // 2. Single app user verification details
     if (userId) {
       const enc = encodeURIComponent(userId);
       const [user, userDevices, activity] = await Promise.all([
@@ -55,20 +49,11 @@ export async function GET(req) {
         iotGet('/app-users/' + enc + '/devices', bypass).catch(() => []),
         iotGet('/app-users/' + enc + '/activity', bypass).catch(() => []),
       ]);
-      return NextResponse.json({
-        user,
-        devices: toArray(userDevices),
-        activity: toArray(activity),
-      });
+      return NextResponse.json({ user, devices: toArray(userDevices), activity: toArray(activity) });
     }
 
-    // 3. Full overview + snake_case PostgreSQL mapping
     const qs = new URLSearchParams({ page, limit });
     if (uid) qs.set('uid', uid);
-    if (category) qs.set('category', category);
-    if (severity) qs.set('severity', severity);
-    if (from) qs.set('from', from);
-    if (to) qs.set('to', to);
 
     const [devicesRaw, eventsRes, usersRaw, ownershipsRaw, health, metrics, mqttStatus] = await Promise.all([
       iotGet('/devices', bypass),
@@ -82,64 +67,67 @@ export async function GET(req) {
 
     const devices = toArray(devicesRaw);
     const rawUsers = toArray(usersRaw);
-    const ownerships = toArray(ownershipsRaw);
+    let ownerships = toArray(ownershipsRaw);
 
-    const userById = new Map();
-    rawUsers.forEach((u) => {
-      const id = String(u.id || u._id || u.user_id || u.userId || '');
-      if (id) userById.set(id, u);
-    });
+    // Fallback: if /device-ownerships is restricted, build links from /app-users/:id/devices
+    if (!ownerships.length && rawUsers.length) {
+      const perUser = await Promise.all(
+        rawUsers.map(async (u) => {
+          const id = String(u.id || u.user_id || '');
+          if (!id) return [];
+          const devs = toArray(await iotGet('/app-users/' + encodeURIComponent(id) + '/devices', bypass).catch(() => []));
+          return devs.map((d) => ({
+            user_id: id,
+            device_id: d.id || d.device_id || d.device?.id,
+            uid: d.uid || d.device?.uid,
+            relationship_type: d.relationship_type || d.role || 'OWNER',
+            added_at: d.added_at || null,
+            user: u,
+            device: d.device || d,
+          }));
+        })
+      );
+      ownerships = perUser.flat();
+    }
 
+    const userById = new Map(rawUsers.map((u) => [String(u.id || u.user_id || ''), u]));
     const deviceById = new Map();
     devices.forEach((d) => {
       if (d.id) deviceById.set(String(d.id), d);
       if (d.uid) deviceById.set(String(d.uid), d);
     });
 
-    // Map app_users + public.app_user_devices
     const appUsers = rawUsers.map((u) => {
-      const id = String(u.id || u._id || u.user_id || u.userId || '');
-      const links = ownerships.filter(
-        (o) => String(o.user_id || o.userId || o.app_user_id || o.user?.id || '') === id
-      );
+      const id = String(u.id || u.user_id || '');
+      const links = ownerships.filter((o) => String(o.user_id || o.userId || '') === id);
       const linkedDevices = links.map((o) => {
-        const dev = o.device || deviceById.get(String(o.device_id || o.deviceId || o.uid || '')) || {};
+        const dev = o.device || deviceById.get(String(o.device_id || o.uid || '')) || {};
         return {
-          uid: dev.uid || o.uid || o.device_uid || 'Unknown',
-          model: dev.model || o.model || 'Device',
+          uid: dev.uid || o.uid || 'Unknown',
+          model: dev.model || 'Device',
           status: dev.status || 'offline',
           role: o.relationship_type || o.role || 'OWNER',
-          addedAt: o.added_at || o.addedAt || null,
-          syncedAt: o.synced_at || o.syncedAt || null,
+          addedAt: o.added_at || null,
         };
       });
       return {
         id,
         name: u.name || 'Customer',
         email: u.email || '',
-        createdAt: u.created_at || u.createdAt || u.created || null,
+        createdAt: u.created_at || u.createdAt || null,
         lastLoginAt: u.last_login_at || u.lastLoginAt || null,
-        deviceCount: linkedDevices.length || Number(u.device_count || u.deviceCount || 0),
+        deviceCount: linkedDevices.length,
         linkedDevices,
       };
     });
 
-    // Attach primary owner info to each device
     const enrichedDevices = devices.map((d) => {
       const links = ownerships.filter(
-        (o) =>
-          String(o.device_id || o.deviceId || '') === String(d.id || '') ||
-          String(o.uid || o.device_uid || '') === String(d.uid || '')
+        (o) => String(o.device_id || '') === String(d.id || '') || String(o.uid || '') === String(d.uid || '')
       );
       const owners = links.map((o) => {
-        const u = o.user || userById.get(String(o.user_id || o.userId || '')) || {};
-        return {
-          id: u.id || o.user_id || o.userId || '',
-          name: u.name || 'Customer',
-          email: u.email || '',
-          role: o.relationship_type || o.role || 'OWNER',
-          addedAt: o.added_at || o.addedAt || null,
-        };
+        const u = o.user || userById.get(String(o.user_id || '')) || {};
+        return { id: u.id || o.user_id || '', name: u.name || 'Customer', email: u.email || '', role: o.relationship_type || 'OWNER' };
       });
       return { ...d, owners };
     });
@@ -157,7 +145,6 @@ export async function GET(req) {
       },
       devices: enrichedDevices,
       events: toArray(eventsRes),
-      pagination: eventsRes?.pagination || { total: 0, page: 1, limit: Number(limit), totalPages: 1 },
       appUsers,
       system: { health, metrics, mqtt: mqttStatus },
     });

@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import WebsiteLayout from "../layouts/WebsiteLayout";
 import AdminLayout from "../layouts/AdminLayout";
 import Home from "../pages/website/Home";
@@ -27,7 +27,6 @@ import ProtectedRoute from "./ProtectedRoute";
 import Enquiries from "../pages/admin/enquiries/Enquiries";
 import Admins from "../pages/admin/admins/Admins";
 import Devices from "../pages/admin/iot/Devices";
-import Logs from "../pages/admin/iot/Logs";
 import Users from "../pages/admin/iot/Users";
 import Settings from "../pages/admin/settings/Settings";
 import ScrollToTop from "./ScrollToTop";
@@ -59,7 +58,7 @@ const AppRoutes = () => {
                     <Route index element={<Dashboard />} />
                     <Route path="dashboard" element={<Dashboard />} />
                     <Route path="devices" element={<Devices />} />
-                    <Route path="logs" element={<Logs />} />
+                    <Route path="logs" element={<Navigate to="/admin/devices" replace />} />
                     <Route path="users" element={<Users />} />
                     <Route path="products" element={<Products />} />
                     <Route path="products/add" element={<AddProduct />} />
